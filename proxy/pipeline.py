@@ -383,6 +383,19 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.3 Confidential TEE Enclave Attestation Check
+        if getattr(self.settings, "ENABLE_TEE_ENCLAVE_ATTESTATION_GUARD", True) and "tee_quote" in payload:
+            tee_res = self.tee_enclave_guard.verify_quote(payload.get("tee_quote", {}))
+            if tee_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": tee_res.violation_code or "tee_attestation_failed", "message": f"TEE quote rejected: {tee_res.details}", "guard": "tee_enclave_attestation_guard"}}, context=context)
+
+        # v4.3 Ephemeral Capability Token Verification
+        if getattr(self.settings, "ENABLE_EPHEMERAL_CAPABILITY_TOKEN_GUARD", True) and "capability_token" in payload:
+            req_act = payload.get("requested_action", "default_action")
+            tok_res = self.ephemeral_token_guard.verify_token(payload.get("capability_token", {}), requested_action=req_act)
+            if tok_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": tok_res.violation_code or "capability_token_invalid", "message": f"Capability token rejected: {tok_res.details}", "guard": "ephemeral_capability_token_guard"}}, context=context)
+
         # v4.2 Post-Quantum Key Encapsulation Guard
         if getattr(self.settings, "ENABLE_PQC_KEM_GUARD", True) and "pqc_handshake" in payload:
             pqc_res = self.pqc_kem_guard.verify_handshake(payload.get("pqc_handshake", {}))
