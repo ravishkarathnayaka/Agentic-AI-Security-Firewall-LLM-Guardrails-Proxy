@@ -123,6 +123,19 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.tee_enclave_attestation_guard import TEEEnclaveAttestationGuard
+from proxy.guards.ephemeral_capability_token_guard import EphemeralCapabilityTokenGuard
+from proxy.guards.byzantine_consensus_voting_guard import ByzantineConsensusVotingGuard
+from proxy.guards.differential_privacy_noise_guard import DifferentialPrivacyNoiseGuard
+from proxy.guards.speech_steganography_guard import SpeechSteganographyGuard
+from proxy.guards.memory_provenance_graph_guard import MemoryProvenanceGraphGuard
+from proxy.guards.adapter_poisoning_guard import AdapterPoisoningGuard
+from proxy.guards.autonomous_incident_quarantine_guard import AutonomousIncidentQuarantineGuard
+from proxy.guards.zkp_audit_verifier_guard import ZKPAuditVerifierGuard
+from proxy.guards.opentelemetry_agent_exporter_guard import OpenTelemetryAgentExporterGuard
+from proxy.telemetry.opentelemetry_exporter import OpenTelemetrySpanExporter
+from proxy.telemetry.tee_attestation_logger import TEEAttestationLogger
+from proxy.resilience.adaptive_backpressure_circuit import AdaptiveBackpressureCircuit
 from proxy.guards.pqc_kem_guard import PQCKEMGuard
 from proxy.guards.prompt_honeypot_deception_guard import PromptHoneypotDeceptionGuard
 from proxy.guards.rag_memory_integrity_guard import RAGMemoryIntegrityGuard
@@ -293,6 +306,20 @@ class SecurityPipeline:
         self.zk_audit_attestation_log = ZKAuditAttestationLog()
         self.circuit_breaker = CircuitBreaker()
         # v4.2 Autonomous Threat Intel & Post-Quantum Defense Mesh
+        # v4.3 Autonomous Multi-Agent Consensus & Ephemeral Enclave Mesh
+        self.tee_enclave_guard = TEEEnclaveAttestationGuard()
+        self.ephemeral_token_guard = EphemeralCapabilityTokenGuard()
+        self.byzantine_voting_guard = ByzantineConsensusVotingGuard()
+        self.dp_noise_guard = DifferentialPrivacyNoiseGuard()
+        self.speech_stego_guard = SpeechSteganographyGuard()
+        self.memory_provenance_guard = MemoryProvenanceGraphGuard()
+        self.adapter_poisoning_guard = AdapterPoisoningGuard()
+        self.incident_quarantine_guard = AutonomousIncidentQuarantineGuard()
+        self.zkp_verifier_guard = ZKPAuditVerifierGuard()
+        self.otel_trace_guard = OpenTelemetryAgentExporterGuard()
+        self.otel_exporter = OpenTelemetrySpanExporter()
+        self.tee_logger = TEEAttestationLogger()
+        self.backpressure_circuit = AdaptiveBackpressureCircuit()
         self.pqc_kem_guard = PQCKEMGuard()
         self.prompt_honeypot_guard = PromptHoneypotDeceptionGuard()
         self.rag_memory_integrity_guard = RAGMemoryIntegrityGuard()
