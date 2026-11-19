@@ -553,6 +553,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable differential privacy noise injection guard for vector outputs"
     )
+    ENABLE_MEMORY_PROVENANCE_GRAPH_GUARD: bool = Field(
+        default=True,
+        description="Enable agent memory provenance DAG lineage guard"
+    )
+    ENABLE_ADAPTER_POISONING_GUARD: bool = Field(
+        default=True,
+        description="Enable LoRA adapter spectral norm and backdoor poisoning guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
