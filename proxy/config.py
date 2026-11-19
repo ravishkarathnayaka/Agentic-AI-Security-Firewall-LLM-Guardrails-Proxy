@@ -536,6 +536,15 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable zero-knowledge audit attestation log accumulator"
     )
+    # v4.3 Enclave & Capability Governance
+    ENABLE_TEE_ENCLAVE_ATTESTATION_GUARD: bool = Field(
+        default=True,
+        description="Enable confidential TEE enclave remote attestation guard"
+    )
+    ENABLE_EPHEMERAL_CAPABILITY_TOKEN_GUARD: bool = Field(
+        default=True,
+        description="Enable ephemeral capability token and macaroon attenuation guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
