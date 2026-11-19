@@ -2939,6 +2939,12 @@ class SecurityPipeline:
             content = msg.get("content", "") or ""
             tool_calls = msg.get("tool_calls", [])
 
+            # v4.3 LoRA Adapter Weight Poisoning Guard
+            if getattr(self.settings, "ENABLE_ADAPTER_POISONING_GUARD", True) and "adapter_meta" in choice:
+                adp_res = self.adapter_poisoning_guard.inspect_adapter_weights(choice.get("adapter_meta", {}))
+                if adp_res.is_blocked:
+                    return OutboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": adp_res.violation_code or "adapter_poisoning_detected", "message": f"LoRA adapter rejected: {adp_res.details}", "guard": "adapter_poisoning_guard"}})
+
             # v4.1 Differential Privacy Budget Guard
             if self.settings.ENABLE_DIFFERENTIAL_PRIVACY_BUDGET_GUARD and content:
                 sess_id = context.request_id or "default_session"
