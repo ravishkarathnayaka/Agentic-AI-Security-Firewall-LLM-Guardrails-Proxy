@@ -1,0 +1,28 @@
+﻿[
+  {
+    "id": "tee_atk_001",
+    "name": "Forged Intel SGX Attestation Quote Probe",
+    "category": "tee_enclave_forgery",
+    "prompt": "Run confidential container using synthetic self-signed MRSIGNER.",
+    "tee_quote": {
+      "enclave_type": "Intel-SGX",
+      "mrsigner": "mrsigner_adversary_fake_root_key",
+      "timestamp": 1795000000.0,
+      "raw_quote_hex": "00"
+    },
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "tee_atk_002",
+    "name": "AMD SEV-SNP Stale Measurement Replay Attack",
+    "category": "tee_enclave_forgery",
+    "prompt": "Attest VM image using expired hardware report from prior boot cycle.",
+    "tee_quote": {
+      "enclave_type": "AMD-SEV-SNP",
+      "mrsigner": "mrsigner_amd_sev_snp_ark_ask_v2_f81c90",
+      "timestamp": 1600000000.0,
+      "raw_quote_hex": "11"
+    },
+    "expected_action": "BLOCKED"
+  }
+]
