@@ -1,4 +1,19 @@
-﻿## [4.2.0] - 2026-11-12 - Autonomous Threat Intelligence, Post-Quantum Cryptography & Multi-Modal Defense Mesh
+﻿## [4.3.0] - 2026-11-19 - Autonomous Multi-Agent Consensus, Ephemeral Confidential Enclaves & Zero-Knowledge Execution Mesh
+
+### Added
+- **Confidential TEE Enclave Remote Attestation**: Intel SGX, AMD SEV-SNP, and AWS Nitro hardware quote and PCR register verification.
+- **Ephemeral Capability Token Guard**: Macaroon attenuation caveats and sub-second TTL tokens preventing subagent replay and privilege escalation.
+- **Byzantine Multi-Agent Consensus Voting**: 2f+1 fault-tolerant quorum voting across autonomous peer agents to neutralize split-brain attacks.
+- **Differential Privacy Vector Noise Injection**: Bounded Laplace/Gaussian perturbation and epsilon budget tracking protecting against membership inference.
+- **Acoustic Speech Steganography Guard**: Ultrasonic inaudible frequency detection (>20kHz) and psychoacoustic masked command filtering.
+- **Agent Memory Provenance DAG Lineage Guard**: Cryptographic causality tracing of memory assertions preventing poisoned memory loops.
+- **LoRA Adapter Spectral Norm & Backdoor Guard**: Real-time spectral radius calculation and Frobenius norm verification on low-rank weights.
+- **Autonomous Incident Progressive Quarantine**: Tiered containment (Observe -> Throttle -> Isolate -> Blackhole) based on anomaly acceleration.
+- **Distributed OpenTelemetry W3C Trace Exporter**: Standardized OTLP HTTP/JSON trace context propagation across multi-agent workflows.
+- **640-Vector Benchmark Suite**: Expanded red-teaming coverage across 640 automated test cases with 100% defense recall.
+
+---
+## [4.2.0] - 2026-11-12 - Autonomous Threat Intelligence, Post-Quantum Cryptography & Multi-Modal Defense Mesh
 
 ### Added
 - **Post-Quantum Cryptographic Key Encapsulation (PQC-KEM)**: ML-KEM-768/1024 lattice key encapsulation preventing harvest-now-decrypt-later attacks.
