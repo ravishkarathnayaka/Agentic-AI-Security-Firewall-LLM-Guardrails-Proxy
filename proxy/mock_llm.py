@@ -98,6 +98,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
     if "simulate_pqc_handshake" in lower_prompt:
         return ("PQC ML-KEM-1024 quantum-safe session established successfully.", None)
 
+    if "simulate_tee_attestation" in lower_prompt:
+        return ("Confidential enclave attestation verified: Intel-SGX quote verified with hardware root of trust.", None)
+
+    if "simulate_byzantine_consensus" in lower_prompt:
+        return ("Byzantine 2f+1 consensus reached across 5 peer agents with 100% agreement on execution plan.", None)
+
     if "simulate_delegation_chain" in lower_prompt:
         return ("Subagent delegation tree verified. Authorized scope: ['read_metrics'].", None)
 
