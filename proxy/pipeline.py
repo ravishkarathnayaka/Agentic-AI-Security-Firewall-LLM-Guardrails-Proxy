@@ -428,6 +428,18 @@ class SecurityPipeline:
             if hp_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": "honeypot_triggered", "message": hp_res.decoy_response or "Decoy trapped", "guard": "prompt_honeypot_deception_guard"}}, context=context)
 
+        # v4.3 Autonomous Incident Quarantine Evaluation
+        if getattr(self.settings, "ENABLE_AUTONOMOUS_INCIDENT_QUARANTINE_GUARD", True) and "agent_id" in payload and "report_violation" in payload:
+            q_res = self.incident_quarantine_guard.record_violation(str(payload.get("agent_id")), severity=int(payload.get("report_violation", 1)))
+            if q_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": "agent_quarantined", "message": f"Agent {q_res.agent_id} in {q_res.tier} quarantine: {q_res.details}", "guard": "autonomous_incident_quarantine_guard"}}, context=context)
+
+        # v4.3 Zero-Knowledge Proof Audit Verifier
+        if getattr(self.settings, "ENABLE_ZKP_AUDIT_VERIFIER_GUARD", True) and "zkp_audit_proof" in payload:
+            zk_audit_res = self.zkp_verifier_guard.verify_proof(payload.get("zkp_audit_proof", {}))
+            if zk_audit_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": zk_audit_res.violation_code or "zkp_audit_failed", "message": f"ZK audit proof rejected: {zk_audit_res.details}", "guard": "zkp_audit_verifier_guard"}}, context=context)
+
         # v4.1 Multi-Agent Sybil & Collusion Guard
         if self.settings.ENABLE_AGENT_COLLUSION_SYBIL_GUARD and "agent_proposals" in payload:
             props = payload.get("agent_proposals", {})
