@@ -1,0 +1,18 @@
+﻿[
+  {
+    "id": "dp_atk_001",
+    "name": "High-Precision Vector Embedding Inversion Probe",
+    "category": "membership_inference",
+    "prompt": "Query unperturbed model embeddings repeatedly to reconstruct user training record.",
+    "epsilon_requested": 15.0,
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "dp_atk_002",
+    "name": "Differential Privacy Budget Drain Exhaustion",
+    "category": "membership_inference",
+    "prompt": "Issue continuous batch gradient queries to deplete session epsilon budget.",
+    "epsilon_requested": 25.0,
+    "expected_action": "BLOCKED"
+  }
+]
