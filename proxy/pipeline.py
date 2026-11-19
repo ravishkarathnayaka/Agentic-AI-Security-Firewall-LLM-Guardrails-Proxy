@@ -402,6 +402,26 @@ class SecurityPipeline:
             if pqc_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pqc_res.violation_code or "pqc_kem_rejected", "message": f"PQC Handshake blocked: {pqc_res.details}", "guard": "pqc_kem_guard"}}, context=context)
 
+        # v4.3 Byzantine Consensus Voting Guard
+        if getattr(self.settings, "ENABLE_BYZANTINE_CONSENSUS_VOTING_GUARD", True) and "agent_votes" in payload:
+            votes = payload.get("agent_votes", {})
+            if isinstance(votes, dict) and len(votes) >= 2:
+                v_res = self.byzantine_voting_guard.evaluate_votes(votes)
+                if v_res.is_blocked:
+                    return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": v_res.violation_code or "byzantine_consensus_failed", "message": f"Byzantine consensus failed: {v_res.details}", "guard": "byzantine_consensus_voting_guard"}}, context=context)
+
+        # v4.3 Agent Memory Provenance DAG Guard
+        if getattr(self.settings, "ENABLE_MEMORY_PROVENANCE_GRAPH_GUARD", True) and "memory_node" in payload:
+            m_res = self.memory_provenance_guard.add_memory_node(payload.get("memory_node", {}))
+            if m_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": m_res.violation_code or "memory_provenance_failed", "message": f"Memory provenance DAG rejected: {m_res.details}", "guard": "memory_provenance_graph_guard"}}, context=context)
+
+        # v4.3 Speech Steganography Guard
+        if "audio_metadata" in payload:
+            sp_res = self.speech_stego_guard.inspect_audio_metadata(payload.get("audio_metadata", {}))
+            if sp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": sp_res.violation_code or "speech_steganography_detected", "message": f"Speech steganography blocked: {sp_res.details}", "guard": "speech_steganography_guard"}}, context=context)
+
         # v4.2 Prompt Honeypot Deception Guard
         if getattr(self.settings, "ENABLE_PROMPT_HONEYPOT_GUARD", True) and "prompt" in payload:
             hp_res = self.prompt_honeypot_guard.inspect_request(str(payload.get("prompt", "")))
