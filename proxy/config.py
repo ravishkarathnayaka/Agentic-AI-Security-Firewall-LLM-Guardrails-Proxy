@@ -545,6 +545,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable ephemeral capability token and macaroon attenuation guard"
     )
+    ENABLE_BYZANTINE_CONSENSUS_VOTING_GUARD: bool = Field(
+        default=True,
+        description="Enable Byzantine multi-agent consensus voting guard"
+    )
+    ENABLE_DIFFERENTIAL_PRIVACY_NOISE_GUARD: bool = Field(
+        default=True,
+        description="Enable differential privacy noise injection guard for vector outputs"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
