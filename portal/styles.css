@@ -1209,3 +1209,26 @@ textarea:focus {
   background: rgba(20, 184, 166, 0.08);
   padding: 6px 12px;
 }
+/* v4.4 Visual Glitch & Cognitive Defense Styling */
+.glitch-radar-card {
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: rgba(139, 92, 246, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.fork-tree-badge {
+  font-family: var(--font-mono);
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.cache-partition-tag {
+  color: #06b6d4;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
