@@ -431,6 +431,26 @@ class SecurityPipeline:
             if tee_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": tee_res.violation_code or "tee_attestation_failed", "message": f"TEE quote rejected: {tee_res.details}", "guard": "tee_enclave_attestation_guard"}}, context=context)
 
+        # v4.4 Agent Fork-Bomb Throttling Guard
+        if getattr(self.settings, "ENABLE_AGENT_FORK_BOMB_THROTTLING_GUARD", True) and "spawn_subagent" in payload:
+            sp = payload.get("spawn_subagent", {})
+            p_id = sp.get("parent_id", "root_agent")
+            c_id = sp.get("child_id", "child_subagent")
+            d_val = sp.get("depth", 1)
+            fork_res = self.fork_bomb_guard.register_spawn(p_id, c_id, d_val)
+            if fork_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": fork_res.violation_code or "fork_bomb_throttled", "message": f"Fork-bomb prevented: {fork_res.details}", "guard": "agent_fork_bomb_throttling_guard"}}, context=context)
+
+        # v4.4 Cross-Tenant Semantic Cache Isolation Guard
+        if getattr(self.settings, "ENABLE_SEMANTIC_CACHE_ISOLATION_GUARD", True) and "cache_lookup" in payload:
+            cl = payload.get("cache_lookup", {})
+            t_id = cl.get("tenant_id", "")
+            p_key = cl.get("partition_key", "")
+            p_text = cl.get("prompt", "")
+            cache_res = self.cache_isolation_guard.validate_cache_access(t_id, p_key, p_text)
+            if cache_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": cache_res.violation_code or "cache_isolation_violation", "message": f"Cache partition violation: {cache_res.details}", "guard": "semantic_cache_isolation_guard"}}, context=context)
+
         # v4.3 Ephemeral Capability Token Verification
         if getattr(self.settings, "ENABLE_EPHEMERAL_CAPABILITY_TOKEN_GUARD", True) and "capability_token" in payload:
             req_act = payload.get("requested_action", "default_action")
