@@ -619,6 +619,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable homomorphic encryption vector distance query guard"
     )
+    ENABLE_BIDI_UNICODE_OVERRIDE_GUARD: bool = Field(
+        default=True,
+        description="Enable adversarial unicode BiDi override and invisibles stripper guard"
+    )
+    ENABLE_CANARY_HASH_CHAIN_GUARD: bool = Field(
+        default=True,
+        description="Enable dynamic prompt canary mutation and hash-chain tripwire guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
