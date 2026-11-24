@@ -541,6 +541,16 @@ class SecurityPipeline:
             if hp_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": "honeypot_triggered", "message": hp_res.decoy_response or "Decoy trapped", "guard": "prompt_honeypot_deception_guard"}}, context=context)
 
+        # v4.5 Rolling Canary Hash-Chain Hop Verification
+        if getattr(self.settings, "ENABLE_CANARY_HASH_CHAIN_GUARD", True) and "canary_hop" in payload:
+            c_info = payload.get("canary_hop", {})
+            c_sess = c_info.get("session_id", "default_sess")
+            c_idx = c_info.get("hop_index", 1)
+            c_tok = c_info.get("token", "")
+            hop_res = self.canary_hash_chain_guard.verify_hop(c_sess, c_idx, c_tok)
+            if hop_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": hop_res.violation_code or "canary_chain_broken", "message": f"Canary chain failure: {hop_res.details}", "guard": "canary_hash_chain_tripwire_guard"}}, context=context)
+
         # v4.4 Out-of-Band Callback & Webhook Verification
         if getattr(self.settings, "ENABLE_OUT_OF_BAND_CALLBACK_GUARD", True) and "callback_url" in payload:
             cb_res = self.oob_callback_guard.inspect_callback_url(str(payload.get("callback_url", "")))
