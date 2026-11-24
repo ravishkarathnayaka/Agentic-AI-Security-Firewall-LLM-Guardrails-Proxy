@@ -627,6 +627,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable dynamic prompt canary mutation and hash-chain tripwire guard"
     )
+    ENABLE_ENTROPY_COLLAPSE_HALLUCINATION_GUARD: bool = Field(
+        default=True,
+        description="Enable semantic entropy collapse and hallucination suppression guard"
+    )
+    ENABLE_MCP_RESOURCE_BOUNDARY_GUARD: bool = Field(
+        default=True,
+        description="Enable MCP resource access and boundary sandbox guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
