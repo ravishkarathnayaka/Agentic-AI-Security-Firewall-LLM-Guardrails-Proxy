@@ -586,6 +586,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable semantic prompt watermarking and IP provenance guard"
     )
+    ENABLE_MEMORY_ZEROIZATION_GUARD: bool = Field(
+        default=True,
+        description="Enable confidential memory zeroization and ephemeral erasure guard"
+    )
+    ENABLE_SEMANTIC_CACHE_ISOLATION_GUARD: bool = Field(
+        default=True,
+        description="Enable cross-tenant semantic cache bleed and partitioning guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
