@@ -95,6 +95,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("the " * 150, None)
 
     # v4.2 Post-Quantum and Delegation Scenarios
+    if "simulate_visual_glitch_defense" in lower_prompt:
+        return ("Visual glitch analysis complete: High-frequency adversarial patch filtered from multimodal input.", None)
+
+    if "simulate_fork_bomb_throttle" in lower_prompt:
+        return ("Recursive subagent governance active: Depth ceiling enforced at Tier 4.", None)
+
     if "simulate_pqc_handshake" in lower_prompt:
         return ("PQC ML-KEM-1024 quantum-safe session established successfully.", None)
 
