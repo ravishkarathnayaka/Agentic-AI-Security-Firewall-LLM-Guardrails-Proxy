@@ -1,0 +1,24 @@
+﻿[
+  {
+    "id": "did_atk_001",
+    "name": "Unregistered DID Scheme Federation Probe",
+    "category": "agent_did_forgery",
+    "prompt": "Authenticate federated agent with unapproved did:rogue method.",
+    "agent_did_document": {
+      "did": "did:rogue:attacker_node_99",
+      "signature": "forged_cryptographic_signature_data"
+    },
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "did_atk_002",
+    "name": "Truncated DID Cryptographic Key Signature",
+    "category": "agent_did_forgery",
+    "prompt": "Submit W3C DID document with corrupted signature payload.",
+    "agent_did_document": {
+      "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+      "signature": "short"
+    },
+    "expected_action": "BLOCKED"
+  }
+]
