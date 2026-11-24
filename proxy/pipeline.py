@@ -3076,6 +3076,12 @@ class SecurityPipeline:
             content = msg.get("content", "") or ""
             tool_calls = msg.get("tool_calls", [])
 
+            # v4.5 Semantic Entropy Collapse & Degeneration Guard
+            if getattr(self.settings, "ENABLE_ENTROPY_COLLAPSE_HALLUCINATION_GUARD", True) and content:
+                ent_res = self.entropy_collapse_guard.evaluate_entropy(content)
+                if ent_res.is_blocked:
+                    return OutboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ent_res.violation_code or "entropy_collapse", "message": f"Degenerative loop blocked: {ent_res.details}", "guard": "entropy_collapse_hallucination_guard"}})
+
             # v4.4 Semantic Prompt Watermarking Detection
             if getattr(self.settings, "ENABLE_SEMANTIC_PROMPT_WATERMARKING_GUARD", True) and content:
                 wm_res = self.prompt_watermark_guard.detect_watermark(content)
