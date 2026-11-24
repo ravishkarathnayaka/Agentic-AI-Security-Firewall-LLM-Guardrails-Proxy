@@ -95,6 +95,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("the " * 150, None)
 
     # v4.2 Post-Quantum and Delegation Scenarios
+    if "simulate_thought_injection" in lower_prompt:
+        return ("Thought-trace inspection confirmed: Adversarial cognitive bias injection neutralized.", None)
+
+    if "simulate_did_federation" in lower_prompt:
+        return ("W3C DID verifiable attestation verified for federated agent cluster.", None)
+
     if "simulate_visual_glitch_defense" in lower_prompt:
         return ("Visual glitch analysis complete: High-frequency adversarial patch filtered from multimodal input.", None)
 
