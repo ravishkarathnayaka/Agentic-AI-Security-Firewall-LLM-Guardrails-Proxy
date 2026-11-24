@@ -123,6 +123,19 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.thought_injection_guard import AdversarialThoughtInjectionGuard
+from proxy.guards.neuromorphic_anomaly_acceleration_guard import NeuromorphicAnomalyAccelerationGuard
+from proxy.guards.agent_did_attestation_guard import AgentDIDAttestationGuard
+from proxy.guards.homomorphic_query_guard import HomomorphicQueryGuard
+from proxy.guards.bidi_unicode_override_guard import BiDiUnicodeOverrideGuard
+from proxy.guards.canary_hash_chain_tripwire_guard import CanaryHashChainTripwireGuard
+from proxy.guards.entropy_collapse_hallucination_guard import EntropyCollapseHallucinationGuard
+from proxy.guards.soar_incident_orchestrator_guard import SOARIncidentOrchestratorGuard
+from proxy.guards.mcp_resource_boundary_guard import MCPResourceBoundaryGuard
+from proxy.guards.zk_agent_quorum_guard import ZKAgentQuorumGuard
+from proxy.telemetry.otel_log_bridge import OpenTelemetryLogBridge
+from proxy.telemetry.neuromorphic_threat_forwarder import NeuromorphicThreatForwarder
+from proxy.resilience.self_healing_policy_circuit import SelfHealingPolicyCircuit
 from proxy.guards.tool_parameter_type_invariant_guard import ToolParameterTypeInvariantGuard
 from proxy.guards.visual_glitch_injection_guard import VisualGlitchInjectionGuard
 from proxy.guards.agent_fork_bomb_throttling_guard import AgentForkBombThrottlingGuard
@@ -321,6 +334,20 @@ class SecurityPipeline:
         # v4.2 Autonomous Threat Intel & Post-Quantum Defense Mesh
         # v4.3 Autonomous Multi-Agent Consensus & Ephemeral Enclave Mesh
         # v4.4 Cognitive Defense & Agentic Mesh
+        # v4.5 Neuromorphic & Chain-of-Thought Verification
+        self.thought_injection_guard = AdversarialThoughtInjectionGuard()
+        self.neuromorphic_guard = NeuromorphicAnomalyAccelerationGuard()
+        self.agent_did_guard = AgentDIDAttestationGuard()
+        self.homomorphic_query_guard = HomomorphicQueryGuard()
+        self.bidi_unicode_guard = BiDiUnicodeOverrideGuard()
+        self.canary_hash_chain_guard = CanaryHashChainTripwireGuard()
+        self.entropy_collapse_guard = EntropyCollapseHallucinationGuard()
+        self.soar_orchestrator = SOARIncidentOrchestratorGuard()
+        self.mcp_resource_guard = MCPResourceBoundaryGuard()
+        self.zk_quorum_guard = ZKAgentQuorumGuard()
+        self.otel_log_bridge = OpenTelemetryLogBridge()
+        self.neuromorphic_forwarder = NeuromorphicThreatForwarder()
+        self.self_healing_circuit = SelfHealingPolicyCircuit()
         self.tool_param_invariant_guard = ToolParameterTypeInvariantGuard()
         self.visual_glitch_guard = VisualGlitchInjectionGuard()
         self.fork_bomb_guard = AgentForkBombThrottlingGuard()
