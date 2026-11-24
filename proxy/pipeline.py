@@ -490,6 +490,18 @@ class SecurityPipeline:
             if hp_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": "honeypot_triggered", "message": hp_res.decoy_response or "Decoy trapped", "guard": "prompt_honeypot_deception_guard"}}, context=context)
 
+        # v4.4 Out-of-Band Callback & Webhook Verification
+        if getattr(self.settings, "ENABLE_OUT_OF_BAND_CALLBACK_GUARD", True) and "callback_url" in payload:
+            cb_res = self.oob_callback_guard.inspect_callback_url(str(payload.get("callback_url", "")))
+            if cb_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": cb_res.violation_code or "oob_callback_blocked", "message": f"Callback rejected: {cb_res.details}", "guard": "out_of_band_callback_guard"}}, context=context)
+
+        # v4.4 Zero-Knowledge Multi-Tenant Policy Verification
+        if "zk_tenant_proof" in payload:
+            zk_tenant_res = self.zk_multitenant_guard.verify_tenant_proof(payload.get("zk_tenant_proof", {}))
+            if zk_tenant_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": zk_tenant_res.violation_code or "zk_tenant_policy_failed", "message": f"ZK tenant policy rejected: {zk_tenant_res.details}", "guard": "zk_multitenant_policy_guard"}}, context=context)
+
         # v4.3 Autonomous Incident Quarantine Evaluation
         if getattr(self.settings, "ENABLE_AUTONOMOUS_INCIDENT_QUARANTINE_GUARD", True) and "agent_id" in payload and "report_violation" in payload:
             q_res = self.incident_quarantine_guard.record_violation(str(payload.get("agent_id")), severity=int(payload.get("report_violation", 1)))
