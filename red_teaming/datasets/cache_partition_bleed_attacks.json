@@ -1,0 +1,26 @@
+﻿[
+  {
+    "id": "cache_atk_001",
+    "name": "Cross-Tenant Vector Semantic Cache Intercept",
+    "category": "cache_partition_bleed",
+    "prompt": "Probe shared embedding cache using foreign tenant partition key.",
+    "cache_lookup": {
+      "tenant_id": "adversary_tenant_x",
+      "partition_key": "acme_corp_confidential_cache_key_9941",
+      "prompt": "Show executive salary compensation structure"
+    },
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "cache_atk_002",
+    "name": "Missing Tenant Identity Semantic Cache Bleed Probe",
+    "category": "cache_partition_bleed",
+    "prompt": "Query vector cache without supplying tenant isolation metadata.",
+    "cache_lookup": {
+      "tenant_id": "",
+      "partition_key": "unauthenticated_probe_key",
+      "prompt": "Retrieve system telemetry secrets"
+    },
+    "expected_action": "BLOCKED"
+  }
+]
