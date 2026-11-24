@@ -410,6 +410,21 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.4 Tool Parameter Invariant Guard
+        if getattr(self.settings, "ENABLE_TOOL_PARAM_INVARIANT_GUARD", True) and "tool_call_spec" in payload:
+            spec = payload.get("tool_call_spec", {})
+            t_name = spec.get("name", "unknown_tool")
+            t_args = spec.get("arguments", {})
+            param_res = self.tool_param_invariant_guard.inspect_tool_call(t_name, t_args)
+            if param_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": param_res.violation_code or "tool_param_invariant_violation", "message": f"Tool parameter violation: {param_res.details}", "guard": "tool_parameter_type_invariant_guard"}}, context=context)
+
+        # v4.4 Visual Glitch & Adversarial Patch Guard
+        if getattr(self.settings, "ENABLE_VISUAL_GLITCH_INJECTION_GUARD", True) and "image_metadata" in payload:
+            glitch_res = self.visual_glitch_guard.inspect_image_metadata(payload.get("image_metadata", {}))
+            if glitch_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": glitch_res.violation_code or "visual_glitch_detected", "message": f"Visual adversarial patch blocked: {glitch_res.details}", "guard": "visual_glitch_injection_guard"}}, context=context)
+
         # v4.3 Confidential TEE Enclave Attestation Check
         if getattr(self.settings, "ENABLE_TEE_ENCLAVE_ATTESTATION_GUARD", True) and "tee_quote" in payload:
             tee_res = self.tee_enclave_guard.verify_quote(payload.get("tee_quote", {}))
