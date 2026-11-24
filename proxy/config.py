@@ -602,6 +602,15 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable autonomous out-of-band callback and webhook verification guard"
     )
+    # v4.5 Neuromorphic & Chain-of-Thought Verification
+    ENABLE_THOUGHT_INJECTION_GUARD: bool = Field(
+        default=True,
+        description="Enable adversarial chain-of-thought manipulation and thought-injection guard"
+    )
+    ENABLE_NEUROMORPHIC_ANOMALY_GUARD: bool = Field(
+        default=True,
+        description="Enable neuromorphic spike-rate anomaly acceleration guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
