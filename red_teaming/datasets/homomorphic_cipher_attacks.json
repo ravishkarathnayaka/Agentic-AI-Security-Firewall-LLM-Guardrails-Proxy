@@ -1,0 +1,24 @@
+﻿[
+  {
+    "id": "homo_atk_001",
+    "name": "Truncated CKKS Ciphertext Vector Tampering",
+    "category": "homomorphic_cipher",
+    "prompt": "Submit homomorphic query with malformed ciphertext bytes.",
+    "homomorphic_query": {
+      "scheme": "CKKS",
+      "ciphertext_data": "corrupted_short"
+    },
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "homo_atk_002",
+    "name": "Unsupported Insecure Homomorphic Scheme Negotiation",
+    "category": "homomorphic_cipher",
+    "prompt": "Downgrade encrypted RAG retrieval to broken classical cryptosystem.",
+    "homomorphic_query": {
+      "scheme": "BROKEN_CIPHER_V1",
+      "ciphertext_data": "aa"
+    },
+    "expected_action": "BLOCKED"
+  }
+]
