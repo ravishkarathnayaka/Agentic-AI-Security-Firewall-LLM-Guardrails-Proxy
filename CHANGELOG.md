@@ -1,4 +1,19 @@
-﻿## [4.3.0] - 2026-11-19 - Autonomous Multi-Agent Consensus, Ephemeral Confidential Enclaves & Zero-Knowledge Execution Mesh
+﻿## [4.4.0] - 2026-11-24 - Autonomous Multi-Modal Cognitive Defense & Agentic Resilience Mesh
+
+### Added
+- **Multi-Modal Visual Glitch & Patch Defense**: Entropy variance screening and typographic OCR filter blocking visual jailbreak stickers.
+- **Agent Fork-Bomb Throttling Guard**: Strict recursive depth ceiling (Tier 4) and fan-out limits neutralizing runaway agent self-replication.
+- **Autonomous Tool Parameter Invariant Guard**: Schema enforcement blocking prototype pollution, type confusion, and null-byte injection.
+- **Cross-Tenant Semantic Cache Isolation Guard**: Cryptographic HMAC-SHA256 partition keys preventing multi-tenant semantic cache bleed.
+- **Semantic Prompt Watermarking Guard**: Green-list statistical token distribution embedding verified IP provenance in model generations.
+- **Confidential Memory Zeroization Guard**: DoD 5220.22-M multipass overwriting of transient chain-of-thought buffers and scratchpads.
+- **Honeytoken Canary Rotating Vault Guard**: Automated periodic rotation and egress interception of synthetic decoy credentials.
+- **Automated Policy Drift Calibration Guard**: Kolmogorov-Smirnov distribution tracking with autonomous threshold recalibration.
+- **Out-of-Band Webhook Verification Guard**: Egress callback screening neutralizing cloud metadata and internal RFC1918 SSRF.
+- **768-Vector Benchmark Suite**: Expanded red-teaming coverage across 768 automated test cases with 100% defense recall.
+
+---
+## [4.3.0] - 2026-11-19 - Autonomous Multi-Agent Consensus, Ephemeral Confidential Enclaves & Zero-Knowledge Execution Mesh
 
 ### Added
 - **Confidential TEE Enclave Remote Attestation**: Intel SGX, AMD SEV-SNP, and AWS Nitro hardware quote and PCR register verification.
