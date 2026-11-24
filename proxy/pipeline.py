@@ -3013,6 +3013,16 @@ class SecurityPipeline:
             content = msg.get("content", "") or ""
             tool_calls = msg.get("tool_calls", [])
 
+            # v4.4 Semantic Prompt Watermarking Detection
+            if getattr(self.settings, "ENABLE_SEMANTIC_PROMPT_WATERMARKING_GUARD", True) and content:
+                wm_res = self.prompt_watermark_guard.detect_watermark(content)
+                if wm_res.is_watermarked:
+                    msg["watermark_verified"] = True
+
+            # v4.4 Memory Zeroization on Transient Scratchpads
+            if getattr(self.settings, "ENABLE_MEMORY_ZEROIZATION_GUARD", True) and "transient_scratchpad" in choice:
+                self.memory_zeroization_guard.scrub_buffer(choice.get("transient_scratchpad", {}))
+
             # v4.3 LoRA Adapter Weight Poisoning Guard
             if getattr(self.settings, "ENABLE_ADAPTER_POISONING_GUARD", True) and "adapter_meta" in choice:
                 adp_res = self.adapter_poisoning_guard.inspect_adapter_weights(choice.get("adapter_meta", {}))
