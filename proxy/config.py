@@ -569,6 +569,15 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable zero-knowledge proof audit verification guard"
     )
+    # v4.4 Cognitive Defense & Agentic Mesh
+    ENABLE_TOOL_PARAM_INVARIANT_GUARD: bool = Field(
+        default=True,
+        description="Enable autonomous tool parameter type-invariant and schema guard"
+    )
+    ENABLE_VISUAL_GLITCH_INJECTION_GUARD: bool = Field(
+        default=True,
+        description="Enable multi-modal visual glitch and patch injection guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
