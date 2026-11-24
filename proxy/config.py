@@ -594,6 +594,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable cross-tenant semantic cache bleed and partitioning guard"
     )
+    ENABLE_POLICY_DRIFT_CALIBRATION_GUARD: bool = Field(
+        default=True,
+        description="Enable automated policy drift calibration guard"
+    )
+    ENABLE_OUT_OF_BAND_CALLBACK_GUARD: bool = Field(
+        default=True,
+        description="Enable autonomous out-of-band callback and webhook verification guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
