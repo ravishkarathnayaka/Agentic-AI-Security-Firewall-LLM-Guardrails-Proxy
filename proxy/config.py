@@ -611,6 +611,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable neuromorphic spike-rate anomaly acceleration guard"
     )
+    ENABLE_AGENT_DID_ATTESTATION_GUARD: bool = Field(
+        default=True,
+        description="Enable agent decentralized identity and W3C DID attestation guard"
+    )
+    ENABLE_HOMOMORPHIC_QUERY_GUARD: bool = Field(
+        default=True,
+        description="Enable homomorphic encryption vector distance query guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
