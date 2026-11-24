@@ -470,6 +470,18 @@ class SecurityPipeline:
             if tee_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": tee_res.violation_code or "tee_attestation_failed", "message": f"TEE quote rejected: {tee_res.details}", "guard": "tee_enclave_attestation_guard"}}, context=context)
 
+        # v4.5 Agent DID Attestation Guard
+        if getattr(self.settings, "ENABLE_AGENT_DID_ATTESTATION_GUARD", True) and "agent_did_document" in payload:
+            did_res = self.agent_did_guard.verify_agent_did(payload.get("agent_did_document", {}))
+            if did_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": did_res.violation_code or "did_attestation_failed", "message": f"Agent DID unverified: {did_res.details}", "guard": "agent_did_attestation_guard"}}, context=context)
+
+        # v4.5 MCP Resource Boundary Sandbox Guard
+        if getattr(self.settings, "ENABLE_MCP_RESOURCE_BOUNDARY_GUARD", True) and "mcp_resource_uri" in payload:
+            mcp_res = self.mcp_resource_guard.inspect_resource_request(str(payload.get("mcp_resource_uri", "")))
+            if mcp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": mcp_res.violation_code or "mcp_boundary_violation", "message": f"MCP resource access denied: {mcp_res.details}", "guard": "mcp_resource_boundary_guard"}}, context=context)
+
         # v4.4 Agent Fork-Bomb Throttling Guard
         if getattr(self.settings, "ENABLE_AGENT_FORK_BOMB_THROTTLING_GUARD", True) and "spawn_subagent" in payload:
             sp = payload.get("spawn_subagent", {})
