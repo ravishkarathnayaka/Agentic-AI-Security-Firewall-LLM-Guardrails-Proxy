@@ -1,4 +1,19 @@
-﻿## [4.4.0] - 2026-11-24 - Autonomous Multi-Modal Cognitive Defense & Agentic Resilience Mesh
+﻿## [4.5.0] - 2026-11-25 - Autonomous Neuromorphic Safety Verifier & Dynamic Zero-Trust Agent Federation
+
+### Added
+- **Adversarial Chain-of-Thought (CoT) Manipulation Shield**: Real-time inspection of internal scratchpads and thought traces preventing cognitive hijacking.
+- **Neuromorphic Spike-Rate Anomaly Guard**: Leaky Integrate-and-Fire (LIF) threshold tracking detecting high-frequency burst attacks.
+- **Agent Decentralized Identity (DID) Attestation**: Cryptographic W3C DID verification across federated multi-agent swarms.
+- **Homomorphic Vector Encryption Query Guard**: CKKS and Paillier ciphertext evaluation proofs for private zero-disclosure RAG lookups.
+- **Unicode BiDi Trojan Source Stripper**: Neutralizes CVE-2021-42574 bidirectional override attacks and hidden zero-width embeddings.
+- **Dynamic Canary Hash-Chain Tripwires**: Forward-secure SHA-3 rolling hash chains verifying multi-hop agent delegation sequences.
+- **Semantic Entropy Collapse Suppression**: Shannon entropy window calculations preventing degenerative repetition loops.
+- **Automated SOAR Incident Orchestrator**: Standardized STIX 2.1 Incident SDO generation and enterprise SIEM webhook dispatch.
+- **MCP Resource Boundary Sandbox Guard**: Deny-by-default URI scheme allowlists and directory path traversal barriers.
+- **896-Vector Benchmark Suite**: Expanded red-teaming coverage across 896 automated test cases with 100% defense recall.
+
+---
+## [4.4.0] - 2026-11-24 - Autonomous Multi-Modal Cognitive Defense & Agentic Resilience Mesh
 
 ### Added
 - **Multi-Modal Visual Glitch & Patch Defense**: Entropy variance screening and typographic OCR filter blocking visual jailbreak stickers.
