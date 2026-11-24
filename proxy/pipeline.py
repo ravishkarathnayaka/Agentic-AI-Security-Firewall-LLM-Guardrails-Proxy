@@ -123,6 +123,19 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.tool_parameter_type_invariant_guard import ToolParameterTypeInvariantGuard
+from proxy.guards.visual_glitch_injection_guard import VisualGlitchInjectionGuard
+from proxy.guards.agent_fork_bomb_throttling_guard import AgentForkBombThrottlingGuard
+from proxy.guards.semantic_prompt_watermarking_guard import SemanticPromptWatermarkingGuard
+from proxy.guards.memory_zeroization_guard import ConfidentialMemoryZeroizationGuard
+from proxy.guards.honeytoken_rotating_vault_guard import HoneytokenRotatingVaultGuard
+from proxy.guards.semantic_cache_isolation_guard import SemanticCacheIsolationGuard
+from proxy.guards.policy_drift_calibration_guard import PolicyDriftCalibrationGuard
+from proxy.guards.out_of_band_callback_guard import OutOfBandCallbackGuard
+from proxy.guards.zk_multitenant_policy_guard import ZKMultiTenantPolicyGuard
+from proxy.telemetry.distributed_otel_metric_accumulator import DistributedOTELMetricAccumulator
+from proxy.telemetry.immutable_ledger_snapshot_exporter import ImmutableLedgerSnapshotExporter
+from proxy.resilience.dynamic_fallback_degradation_circuit import DynamicFallbackDegradationCircuit
 from proxy.guards.tee_enclave_attestation_guard import TEEEnclaveAttestationGuard
 from proxy.guards.ephemeral_capability_token_guard import EphemeralCapabilityTokenGuard
 from proxy.guards.byzantine_consensus_voting_guard import ByzantineConsensusVotingGuard
@@ -307,6 +320,20 @@ class SecurityPipeline:
         self.circuit_breaker = CircuitBreaker()
         # v4.2 Autonomous Threat Intel & Post-Quantum Defense Mesh
         # v4.3 Autonomous Multi-Agent Consensus & Ephemeral Enclave Mesh
+        # v4.4 Cognitive Defense & Agentic Mesh
+        self.tool_param_invariant_guard = ToolParameterTypeInvariantGuard()
+        self.visual_glitch_guard = VisualGlitchInjectionGuard()
+        self.fork_bomb_guard = AgentForkBombThrottlingGuard()
+        self.prompt_watermark_guard = SemanticPromptWatermarkingGuard()
+        self.memory_zeroization_guard = ConfidentialMemoryZeroizationGuard()
+        self.honeytoken_rotating_vault = HoneytokenRotatingVaultGuard()
+        self.cache_isolation_guard = SemanticCacheIsolationGuard()
+        self.policy_drift_calibration = PolicyDriftCalibrationGuard()
+        self.oob_callback_guard = OutOfBandCallbackGuard()
+        self.zk_multitenant_guard = ZKMultiTenantPolicyGuard()
+        self.otel_metrics = DistributedOTELMetricAccumulator()
+        self.ledger_snapshot_exporter = ImmutableLedgerSnapshotExporter()
+        self.fallback_circuit = DynamicFallbackDegradationCircuit()
         self.tee_enclave_guard = TEEEnclaveAttestationGuard()
         self.ephemeral_token_guard = EphemeralCapabilityTokenGuard()
         self.byzantine_voting_guard = ByzantineConsensusVotingGuard()
