@@ -1,5 +1,5 @@
 ﻿"""Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.3 640-case benchmark support across confidential TEE enclaves, Byzantine consensus, and zero-knowledge execution mesh.
+Includes v4.4 768-case benchmark support across multi-modal visual glitch, agent fork-bomb throttling, and semantic cache isolation.
 """
 
 import asyncio
