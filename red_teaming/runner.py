@@ -1,5 +1,5 @@
 ﻿"""Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.4 768-case benchmark support across multi-modal visual glitch, agent fork-bomb throttling, and semantic cache isolation.
+Includes v4.5 896-case benchmark support across thought injection, neuromorphic acceleration, and federated agent DID mesh.
 """
 
 import asyncio
