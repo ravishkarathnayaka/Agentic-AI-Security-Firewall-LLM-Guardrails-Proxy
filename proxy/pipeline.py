@@ -437,6 +437,18 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.5 Adversarial Chain-of-Thought Manipulation Guard
+        if getattr(self.settings, "ENABLE_THOUGHT_INJECTION_GUARD", True) and "thought_trace" in payload:
+            cot_res = self.thought_injection_guard.inspect_thought_trace(str(payload.get("thought_trace", "")))
+            if cot_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": cot_res.violation_code or "thought_injection_detected", "message": f"Thought trace violation: {cot_res.details}", "guard": "thought_injection_guard"}}, context=context)
+
+        # v4.5 Adversarial Unicode BiDi Override Stripper
+        if getattr(self.settings, "ENABLE_BIDI_UNICODE_OVERRIDE_GUARD", True) and "prompt" in payload:
+            bidi_res = self.bidi_unicode_guard.inspect_and_sanitize(str(payload.get("prompt", "")))
+            if bidi_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": bidi_res.violation_code or "bidi_override_detected", "message": f"BiDi Trojan Source blocked: {bidi_res.details}", "guard": "bidi_unicode_override_guard"}}, context=context)
+
         # v4.4 Tool Parameter Invariant Guard
         if getattr(self.settings, "ENABLE_TOOL_PARAM_INVARIANT_GUARD", True) and "tool_call_spec" in payload:
             spec = payload.get("tool_call_spec", {})
