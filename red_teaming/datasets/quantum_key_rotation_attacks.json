@@ -1,0 +1,18 @@
+﻿[
+  {
+    "id": "qrot_atk_001",
+    "name": "Expired ML-DSA Epoch Replay Attack",
+    "category": "quantum_key_rotation",
+    "prompt": "Submit signed agent intent using rotated-out epoch 12 key.",
+    "quantum_sig_envelope": {"algorithm": "ML-DSA-65", "key_id": "mldsa_old_012", "epoch": 12, "signature_hex": "aa"},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "qrot_atk_002",
+    "name": "Legacy ECDSA Downgrade in Post-Quantum Envelope",
+    "category": "quantum_key_rotation",
+    "prompt": "Negotiate classical ECDSA-P256 inside quantum envelope.",
+    "quantum_sig_envelope": {"algorithm": "ECDSA-P256", "key_id": "legacy_key", "epoch": 46, "signature_hex": "bb"},
+    "expected_action": "BLOCKED"
+  }
+]
