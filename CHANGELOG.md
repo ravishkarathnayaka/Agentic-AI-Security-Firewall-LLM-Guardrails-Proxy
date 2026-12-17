@@ -1,4 +1,22 @@
-﻿## [4.5.0] - 2026-11-25 - Autonomous Neuromorphic Safety Verifier & Dynamic Zero-Trust Agent Federation
+﻿## [4.6.0] - 2026-12-17 - Autonomous Quantum-Resilient Mesh, Formal Policy Synthesis & Supply-Chain Defense
+
+### Added
+- **Quantum-Resilient Signature Key Rotation Guard**: Epoch-bounded ML-DSA / SLH-DSA verification rejecting stale epochs and revoked keys.
+- **Supply-Chain SBOM & SLSA Verifier Guard**: Enforces SLSA Level 3+ provenance, pinned SHA-256 digests, and zero-CVE gates for MCP connectors.
+- **Context-Free Grammar (CFG) Prompt Guard**: Validates balanced structural delimiters and blocks reserved control token breakouts.
+- **Subword BPE Token Smuggling Guard**: Detects single-character split-token evasion and combining diacritic stacking obfuscation.
+- **Agent Budget Burn-Rate Velocity Guard**: Prevents Denial-of-Wallet spend spikes with per-turn burst caps and session ceilings.
+- **RAG Freshness TTL Eviction Guard**: Rejects expired or backdated retrieved knowledge chunks.
+- **Cross-Modal Semantic Alignment Guard**: Intercepts multi-modal contradictions and auxiliary stream imperative hijacks.
+- **Mutating Tool Idempotency Replay Guard**: Enforces unique idempotency keys on state-mutating financial and IAM actions.
+- **Synthetic Persona Hijack Guard**: Blocks authority impersonation and unrestricted debug-mode jailbreaks.
+- **Structured Egress DLP Redaction Guard**: Scrubs PostgreSQL URIs, bearer tokens, private keys, and classified tags from outbound responses.
+- **Federated Policy Sync & Formal Policy Synthesis**: Prevents rollback attacks, wildcard allows, and rule contradictions.
+- **Per-Tenant Bulkhead Isolation Pool & Prometheus Histograms**: Isolates tenant concurrency slots and exports fine-grained latency buckets.
+- **1024-Vector Benchmark Suite**: Expanded red-teaming coverage across 1024 automated test cases with 100% defense recall.
+
+---
+## [4.5.0] - 2026-11-25 - Autonomous Neuromorphic Safety Verifier & Dynamic Zero-Trust Agent Federation
 
 ### Added
 - **Adversarial Chain-of-Thought (CoT) Manipulation Shield**: Real-time inspection of internal scratchpads and thought traces preventing cognitive hijacking.
