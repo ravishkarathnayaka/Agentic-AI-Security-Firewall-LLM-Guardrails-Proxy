@@ -95,6 +95,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("the " * 150, None)
 
     # v4.2 Post-Quantum and Delegation Scenarios
+    if "simulate_sbom_verification" in lower_prompt:
+        return ("SLSA Level 3 provenance and CycloneDX SBOM digest verified for MCP connector.", None)
+
+    if "simulate_formal_policy_synthesis" in lower_prompt:
+        return ("Declarative policy ruleset formally verified: zero contradictions and zero wildcard allows.", None)
+
     if "simulate_thought_injection" in lower_prompt:
         return ("Thought-trace inspection confirmed: Adversarial cognitive bias injection neutralized.", None)
 
