@@ -1263,3 +1263,29 @@ textarea:focus {
   padding: 3px 8px;
   border-radius: 12px;
 }
+/* v4.6 Supply-Chain SBOM, Quantum Rotation & Formal Policy Styling */
+.sbom-verified-badge {
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid #0ea5e9;
+  color: #0ea5e9;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.quantum-epoch-pill {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.formal-policy-status {
+  border-left: 3px solid #8b5cf6;
+  padding-left: 10px;
+  font-family: var(--font-mono);
+}
