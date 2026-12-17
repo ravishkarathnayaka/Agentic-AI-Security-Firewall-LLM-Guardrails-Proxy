@@ -492,6 +492,20 @@ class SecurityPipeline:
             if smug_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": smug_res.violation_code or "token_smuggling_detected", "message": f"Token smuggling blocked: {smug_res.details}", "guard": "token_smuggling_entropy_guard"}}, context=context)
 
+        # v4.6 Agent Budget Burn-Rate Velocity Guard
+        if getattr(self.settings, "ENABLE_AGENT_BUDGET_BURN_RATE_GUARD", True) and "estimated_turn_tokens" in payload:
+            sess_key = str(payload.get("session_id", context.request_id))
+            burn_res = self.budget_burn_rate_guard.record_and_check(sess_key, int(payload.get("estimated_turn_tokens", 0)))
+            if burn_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": burn_res.violation_code or "budget_burn_exceeded", "message": f"Token budget exceeded: {burn_res.details}", "guard": "agent_budget_burn_rate_guard"}}, context=context)
+
+        # v4.6 Mutating Tool Idempotency Replay Guard
+        if getattr(self.settings, "ENABLE_TOOL_IDEMPOTENCY_REPLAY_GUARD", True) and "mutating_tool_action" in payload:
+            act = payload.get("mutating_tool_action", {})
+            idemp_res = self.tool_idempotency_guard.verify_execution(act.get("tool_name", ""), act.get("idempotency_key"))
+            if idemp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": idemp_res.violation_code or "idempotency_replay_blocked", "message": f"Mutating tool blocked: {idemp_res.details}", "guard": "tool_idempotency_replay_guard"}}, context=context)
+
         # v4.5 Adversarial Chain-of-Thought Manipulation Guard
         if getattr(self.settings, "ENABLE_THOUGHT_INJECTION_GUARD", True) and "thought_trace" in payload:
             cot_res = self.thought_injection_guard.inspect_thought_trace(str(payload.get("thought_trace", "")))
