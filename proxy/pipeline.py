@@ -468,6 +468,18 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.6 Quantum-Resilient Signature Key Rotation Guard
+        if getattr(self.settings, "ENABLE_QUANTUM_SIGNATURE_ROTATION_GUARD", True) and "quantum_sig_envelope" in payload:
+            qrot_res = self.quantum_rotation_guard.verify_signature_envelope(payload.get("quantum_sig_envelope", {}))
+            if qrot_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": qrot_res.violation_code or "quantum_rotation_failed", "message": f"Quantum signature rejected: {qrot_res.details}", "guard": "quantum_signature_rotation_guard"}}, context=context)
+
+        # v4.6 Supply-Chain SBOM & SLSA Provenance Verifier
+        if getattr(self.settings, "ENABLE_SUPPLY_CHAIN_SBOM_VERIFIER_GUARD", True) and "plugin_sbom" in payload:
+            sbom_res = self.supply_chain_sbom_guard.verify_plugin_sbom(payload.get("plugin_sbom", {}))
+            if sbom_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": sbom_res.violation_code or "sbom_verification_failed", "message": f"Plugin SBOM rejected: {sbom_res.details}", "guard": "supply_chain_sbom_verifier_guard"}}, context=context)
+
         # v4.5 Adversarial Chain-of-Thought Manipulation Guard
         if getattr(self.settings, "ENABLE_THOUGHT_INJECTION_GUARD", True) and "thought_trace" in payload:
             cot_res = self.thought_injection_guard.inspect_thought_trace(str(payload.get("thought_trace", "")))
