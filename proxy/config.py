@@ -660,6 +660,22 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable mutating tool call idempotency and duplicate replay guard"
     )
+    ENABLE_SYNTHETIC_PERSONA_HIJACK_GUARD: bool = Field(
+        default=True,
+        description="Enable synthetic persona hijack and authority impersonation guard"
+    )
+    ENABLE_CROSS_MODAL_ALIGNMENT_GUARD: bool = Field(
+        default=True,
+        description="Enable cross-modal semantic alignment and contradiction guard"
+    )
+    ENABLE_EGRESS_DLP_REDACTION_GUARD: bool = Field(
+        default=True,
+        description="Enable structured egress DLP redaction guard"
+    )
+    ENABLE_RAG_FRESHNESS_TTL_GUARD: bool = Field(
+        default=True,
+        description="Enable RAG knowledge base freshness TTL eviction guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
