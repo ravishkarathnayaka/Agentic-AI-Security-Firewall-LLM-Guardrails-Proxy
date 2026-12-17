@@ -1,5 +1,5 @@
 ﻿"""Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.5 896-case benchmark support across thought injection, neuromorphic acceleration, and federated agent DID mesh.
+Includes v4.6 1024-case benchmark support across supply-chain SBOM attestation, formal policy synthesis, and quantum key rotation.
 """
 
 import asyncio
