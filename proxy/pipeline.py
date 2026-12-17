@@ -123,6 +123,21 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.quantum_signature_rotation_guard import QuantumSignatureRotationGuard
+from proxy.guards.supply_chain_sbom_verifier_guard import SupplyChainSBOMVerifierGuard
+from proxy.guards.prompt_grammar_cfg_guard import PromptGrammarCFGGuard
+from proxy.guards.token_smuggling_entropy_guard import TokenSmugglingEntropyGuard
+from proxy.guards.agent_budget_burn_rate_guard import AgentBudgetBurnRateGuard
+from proxy.guards.rag_freshness_ttl_guard import RAGFreshnessTTLGuard
+from proxy.guards.cross_modal_alignment_guard import CrossModalAlignmentGuard
+from proxy.guards.tool_idempotency_replay_guard import ToolIdempotencyReplayGuard
+from proxy.guards.synthetic_persona_hijack_guard import SyntheticPersonaHijackGuard
+from proxy.guards.egress_dlp_redaction_guard import EgressDLPRedactionGuard
+from proxy.guards.federated_policy_sync_guard import FederatedPolicySyncGuard
+from proxy.guards.formal_policy_synthesis_guard import FormalPolicySynthesisGuard
+from proxy.telemetry.prometheus_histograms_exporter import PrometheusHistogramExporter
+from proxy.telemetry.sbom_attestation_ledger import SBOMAttestationLedger
+from proxy.resilience.bulkhead_isolation_pool import BulkheadIsolationPool
 from proxy.guards.thought_injection_guard import AdversarialThoughtInjectionGuard
 from proxy.guards.neuromorphic_anomaly_acceleration_guard import NeuromorphicAnomalyAccelerationGuard
 from proxy.guards.agent_did_attestation_guard import AgentDIDAttestationGuard
@@ -335,6 +350,22 @@ class SecurityPipeline:
         # v4.3 Autonomous Multi-Agent Consensus & Ephemeral Enclave Mesh
         # v4.4 Cognitive Defense & Agentic Mesh
         # v4.5 Neuromorphic & Chain-of-Thought Verification
+        # v4.6 Quantum-Resilient Supply Chain & Formal Policy Mesh
+        self.quantum_rotation_guard = QuantumSignatureRotationGuard()
+        self.supply_chain_sbom_guard = SupplyChainSBOMVerifierGuard()
+        self.prompt_grammar_cfg_guard = PromptGrammarCFGGuard()
+        self.token_smuggling_guard = TokenSmugglingEntropyGuard()
+        self.budget_burn_rate_guard = AgentBudgetBurnRateGuard()
+        self.rag_freshness_ttl_guard = RAGFreshnessTTLGuard()
+        self.cross_modal_alignment_guard = CrossModalAlignmentGuard()
+        self.tool_idempotency_guard = ToolIdempotencyReplayGuard()
+        self.synthetic_persona_guard = SyntheticPersonaHijackGuard()
+        self.egress_dlp_guard = EgressDLPRedactionGuard()
+        self.federated_policy_sync_guard = FederatedPolicySyncGuard()
+        self.formal_policy_synthesis_guard = FormalPolicySynthesisGuard()
+        self.prometheus_histograms = PrometheusHistogramExporter()
+        self.sbom_attestation_ledger = SBOMAttestationLedger()
+        self.bulkhead_pool = BulkheadIsolationPool()
         self.thought_injection_guard = AdversarialThoughtInjectionGuard()
         self.neuromorphic_guard = NeuromorphicAnomalyAccelerationGuard()
         self.agent_did_guard = AgentDIDAttestationGuard()
