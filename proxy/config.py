@@ -644,6 +644,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable supply-chain SBOM and SLSA provenance verifier guard"
     )
+    ENABLE_PROMPT_GRAMMAR_CFG_GUARD: bool = Field(
+        default=True,
+        description="Enable context-free grammar structural prompt validation guard"
+    )
+    ENABLE_TOKEN_SMUGGLING_ENTROPY_GUARD: bool = Field(
+        default=True,
+        description="Enable subword BPE split-token smuggling and unicode density guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
