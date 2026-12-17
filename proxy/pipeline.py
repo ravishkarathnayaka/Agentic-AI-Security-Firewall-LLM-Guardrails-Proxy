@@ -480,6 +480,18 @@ class SecurityPipeline:
             if sbom_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": sbom_res.violation_code or "sbom_verification_failed", "message": f"Plugin SBOM rejected: {sbom_res.details}", "guard": "supply_chain_sbom_verifier_guard"}}, context=context)
 
+        # v4.6 Context-Free Grammar Structural Prompt Guard
+        if getattr(self.settings, "ENABLE_PROMPT_GRAMMAR_CFG_GUARD", True) and "prompt" in payload:
+            cfg_res = self.prompt_grammar_cfg_guard.inspect_structure(str(payload.get("prompt", "")))
+            if cfg_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": cfg_res.violation_code or "cfg_grammar_violation", "message": f"Prompt grammar violation: {cfg_res.details}", "guard": "prompt_grammar_cfg_guard"}}, context=context)
+
+        # v4.6 Subword BPE Split-Token Smuggling Guard
+        if getattr(self.settings, "ENABLE_TOKEN_SMUGGLING_ENTROPY_GUARD", True) and "prompt" in payload:
+            smug_res = self.token_smuggling_guard.inspect_text(str(payload.get("prompt", "")))
+            if smug_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": smug_res.violation_code or "token_smuggling_detected", "message": f"Token smuggling blocked: {smug_res.details}", "guard": "token_smuggling_entropy_guard"}}, context=context)
+
         # v4.5 Adversarial Chain-of-Thought Manipulation Guard
         if getattr(self.settings, "ENABLE_THOUGHT_INJECTION_GUARD", True) and "thought_trace" in payload:
             cot_res = self.thought_injection_guard.inspect_thought_trace(str(payload.get("thought_trace", "")))
