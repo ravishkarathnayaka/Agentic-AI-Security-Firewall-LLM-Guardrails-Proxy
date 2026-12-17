@@ -3173,6 +3173,13 @@ class SecurityPipeline:
             content = msg.get("content", "") or ""
             tool_calls = msg.get("tool_calls", [])
 
+            # v4.6 Structured Egress DLP Redaction Guard
+            if getattr(self.settings, "ENABLE_EGRESS_DLP_REDACTION_GUARD", True) and content:
+                dlp_res = self.egress_dlp_guard.scrub_egress(content)
+                if not dlp_res.is_clean:
+                    content = dlp_res.redacted_text
+                    msg["content"] = content
+
             # v4.5 Semantic Entropy Collapse & Degeneration Guard
             if getattr(self.settings, "ENABLE_ENTROPY_COLLAPSE_HALLUCINATION_GUARD", True) and content:
                 ent_res = self.entropy_collapse_guard.evaluate_entropy(content)
