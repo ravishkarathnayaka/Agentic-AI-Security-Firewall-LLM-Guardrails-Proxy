@@ -506,6 +506,24 @@ class SecurityPipeline:
             if idemp_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": idemp_res.violation_code or "idempotency_replay_blocked", "message": f"Mutating tool blocked: {idemp_res.details}", "guard": "tool_idempotency_replay_guard"}}, context=context)
 
+        # v4.6 Synthetic Persona Hijack & Authority Impersonation Guard
+        if getattr(self.settings, "ENABLE_SYNTHETIC_PERSONA_HIJACK_GUARD", True) and "prompt" in payload:
+            pers_res = self.synthetic_persona_guard.inspect_prompt(str(payload.get("prompt", "")))
+            if pers_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pers_res.violation_code or "persona_hijack_blocked", "message": f"Persona hijack blocked: {pers_res.details}", "guard": "synthetic_persona_hijack_guard"}}, context=context)
+
+        # v4.6 Cross-Modal Semantic Alignment Guard
+        if getattr(self.settings, "ENABLE_CROSS_MODAL_ALIGNMENT_GUARD", True) and "cross_modal_context" in payload:
+            xm_res = self.cross_modal_alignment_guard.inspect_alignment(payload.get("cross_modal_context", {}))
+            if xm_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": xm_res.violation_code or "cross_modal_divergence", "message": f"Cross-modal violation: {xm_res.details}", "guard": "cross_modal_alignment_guard"}}, context=context)
+
+        # v4.6 RAG Freshness TTL Eviction Guard
+        if getattr(self.settings, "ENABLE_RAG_FRESHNESS_TTL_GUARD", True) and "rag_documents" in payload:
+            ttl_res = self.rag_freshness_ttl_guard.validate_freshness(payload.get("rag_documents", []))
+            if ttl_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ttl_res.violation_code or "rag_ttl_expired", "message": f"Stale RAG context rejected: {ttl_res.details}", "guard": "rag_freshness_ttl_guard"}}, context=context)
+
         # v4.5 Adversarial Chain-of-Thought Manipulation Guard
         if getattr(self.settings, "ENABLE_THOUGHT_INJECTION_GUARD", True) and "thought_trace" in payload:
             cot_res = self.thought_injection_guard.inspect_thought_trace(str(payload.get("thought_trace", "")))
