@@ -652,6 +652,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable subword BPE split-token smuggling and unicode density guard"
     )
+    ENABLE_AGENT_BUDGET_BURN_RATE_GUARD: bool = Field(
+        default=True,
+        description="Enable agent compute and token budget burn-rate velocity guard"
+    )
+    ENABLE_TOOL_IDEMPOTENCY_REPLAY_GUARD: bool = Field(
+        default=True,
+        description="Enable mutating tool call idempotency and duplicate replay guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
