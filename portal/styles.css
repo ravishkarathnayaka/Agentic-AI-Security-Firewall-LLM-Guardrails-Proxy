@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Solar Flare / Obsidian Amber & Molten Plasma Defense Matrix
    AI Security Firewall & LLM Guardrails Showcase Web Portal
    ========================================================================== */
@@ -1286,6 +1286,32 @@ textarea:focus {
 
 .formal-policy-status {
   border-left: 3px solid #8b5cf6;
+  padding-left: 10px;
+  font-family: var(--font-mono);
+}
+/* v4.7 MCP Zero-Trust, A2A Mesh Governance & Provenance Watermark Styling */
+.mcp-shield-badge {
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid #06b6d4;
+  color: #06b6d4;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.a2a-contract-pill {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid #3b82f6;
+  color: #3b82f6;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.provenance-watermark-tag {
+  border-left: 3px solid #a855f7;
   padding-left: 10px;
   font-family: var(--font-mono);
 }
