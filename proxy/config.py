@@ -685,6 +685,14 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable Agent-to-Agent capability contract attestation guard"
     )
+    ENABLE_AGENT_MEMORY_TTL_GC_GUARD: bool = Field(
+        default=True,
+        description="Enable agent episodic memory TTL and garbage collection guard"
+    )
+    ENABLE_PROMPT_CACHE_TIMING_SHIELD_GUARD: bool = Field(
+        default=True,
+        description="Enable prompt KV-cache timing side-channel shield guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
