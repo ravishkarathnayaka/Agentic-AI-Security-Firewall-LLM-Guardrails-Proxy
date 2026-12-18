@@ -1,4 +1,26 @@
-﻿## [4.6.0] - 2026-12-17 - Autonomous Quantum-Resilient Mesh, Formal Policy Synthesis & Supply-Chain Defense
+## [4.7.0] - 2026-12-18 - Autonomous Multi-Agent Mesh Governance, MCP Zero-Trust Runtime & Cryptographic Provenance Shield
+
+### Added
+- **MCP Tool Shadowing & Schema Poisoning Guard**: Pins MCP server tool ownership and blocks hidden directives in tool metadata.
+- **Agent Episodic Memory TTL & Garbage Collection Guard**: Enforces per-session memory quotas, payload caps, and automatic TTL eviction.
+- **A2A Capability Contract Attestation Guard**: Validates HMAC-SHA256 signed inter-agent contracts and short-lived delegation leases.
+- **Prompt KV-Cache Timing Side-Channel Shield Guard**: Enforces tenant-salted cache namespaces and minimum latency jitter floors.
+- **Structured Tool Output Indirect-Injection Firewall Guard**: Blocks indirect prompt injections, ANSI escape sequences, and excessive JSON nesting depth.
+- **RAG Citation Grounding Guard**: Rejects fabricated `[DOC-*]` / `[CHUNK-*]` citations absent from retrieved context.
+- **Agent Filesystem Chroot & Symlink Escape Guard**: Restricts file tools to canonical `/workspace` bounds and blocks sensitive credential files.
+- **OAuth Token Scope Downgrade Guard**: Guarantees monotonic least-privilege OAuth2 scope attenuation on delegated subagent tokens.
+- **Embedding Space Adversarial Outlier Guard**: Detects NaN/Inf corruption, abnormal L2 norms, and orthogonal centroid drift.
+- **Reasoning Budget & Overthinking Governor Guard**: Caps hidden chain-of-thought token ratios and recursive reflection depth.
+- **Egress SSRF & DNS Rebinding Guard**: Blocks RFC1918 ranges, cloud metadata IPs (`169.254.169.254`), and obfuscated integer/hex IP literals.
+- **Cryptographic Provenance Watermark Guard**: Signs and verifies HMAC-SHA256 `agprov-v47` tags on outbound model completions.
+- **A2A Mesh Trace Aggregator, OWASP Agentic Compliance Reporter & Adaptive Hedged Request Router**: Distributed cycle detection, compliance telemetry, and retry-storm-safe failover hedging.
+- **1152-Vector Benchmark Suite**: Expanded adversarial red-teaming coverage across 1152 automated vectors.
+
+### Fixed
+- Stripped UTF-8 BOM from `pyproject.toml` so native `pytest` configuration loading succeeds cleanly on Python 3.11â€“3.15.
+
+---
+## [4.6.0] - 2026-12-17 - Autonomous Quantum-Resilient Mesh, Formal Policy Synthesis & Supply-Chain Defense
 
 ### Added
 - **Quantum-Resilient Signature Key Rotation Guard**: Epoch-bounded ML-DSA / SLH-DSA verification rejecting stale epochs and revoked keys.
