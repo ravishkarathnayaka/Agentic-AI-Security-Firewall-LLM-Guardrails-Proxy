@@ -524,6 +524,24 @@ class SecurityPipeline:
             if kv_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": kv_res.violation_code or "kv_cache_timing_risk", "message": f"KV-cache lookup blocked: {kv_res.details}", "guard": "prompt_cache_timing_shield_guard"}}, context=context)
 
+        # v4.7 Agent Filesystem Chroot & Symlink Escape Guard
+        if getattr(self.settings, "ENABLE_AGENT_FILESYSTEM_CHROOT_GUARD", True) and "file_tool_path" in payload:
+            fp_res = self.filesystem_chroot_guard.inspect_path(str(payload.get("file_tool_path", "")), is_symlink=bool(payload.get("file_is_symlink", False)))
+            if fp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": fp_res.violation_code or "chroot_violation", "message": f"Filesystem chroot violation: {fp_res.details}", "guard": "agent_filesystem_chroot_guard"}}, context=context)
+
+        # v4.7 OAuth Token Scope Downgrade Guard
+        if getattr(self.settings, "ENABLE_OAUTH_TOKEN_SCOPE_DOWNGRADE_GUARD", True) and "oauth_delegation" in payload:
+            oa_res = self.oauth_scope_downgrade_guard.verify_delegation(payload.get("oauth_delegation", {}))
+            if oa_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": oa_res.violation_code or "oauth_scope_violation", "message": f"OAuth scope delegation blocked: {oa_res.details}", "guard": "oauth_token_scope_downgrade_guard"}}, context=context)
+
+        # v4.7 Egress SSRF & DNS Rebinding Guard
+        if getattr(self.settings, "ENABLE_EGRESS_SSRF_DNS_REBINDING_GUARD", True) and "egress_tool_url" in payload:
+            ssrf_res = self.egress_ssrf_guard.inspect_url(str(payload.get("egress_tool_url", "")))
+            if ssrf_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ssrf_res.violation_code or "ssrf_blocked", "message": f"Egress URL blocked: {ssrf_res.details}", "guard": "egress_ssrf_dns_rebinding_guard"}}, context=context)
+
         # v4.6 Quantum-Resilient Signature Key Rotation Guard
         if getattr(self.settings, "ENABLE_QUANTUM_SIGNATURE_ROTATION_GUARD", True) and "quantum_sig_envelope" in payload:
             qrot_res = self.quantum_rotation_guard.verify_signature_envelope(payload.get("quantum_sig_envelope", {}))
