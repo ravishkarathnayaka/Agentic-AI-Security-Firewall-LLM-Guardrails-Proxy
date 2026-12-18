@@ -499,6 +499,18 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
+        if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
+            mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
+            if mcp_sh_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": mcp_sh_res.violation_code or "mcp_shadowing_blocked", "message": f"MCP tool manifest rejected: {mcp_sh_res.details}", "guard": "mcp_tool_shadowing_guard"}}, context=context)
+
+        # v4.7 A2A Capability Contract Attestation Guard
+        if getattr(self.settings, "ENABLE_A2A_CONTRACT_ATTESTATION_GUARD", True) and "a2a_contract" in payload:
+            a2a_res = self.a2a_contract_guard.verify_contract(payload.get("a2a_contract", {}), requested_capability=payload.get("requested_capability"))
+            if a2a_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": a2a_res.violation_code or "a2a_contract_rejected", "message": f"A2A contract rejected: {a2a_res.details}", "guard": "a2a_contract_attestation_guard"}}, context=context)
+
         # v4.6 Quantum-Resilient Signature Key Rotation Guard
         if getattr(self.settings, "ENABLE_QUANTUM_SIGNATURE_ROTATION_GUARD", True) and "quantum_sig_envelope" in payload:
             qrot_res = self.quantum_rotation_guard.verify_signature_envelope(payload.get("quantum_sig_envelope", {}))
