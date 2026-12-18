@@ -1,4 +1,4 @@
-﻿"""Proxy configuration module for Agentic AI Security Firewall & Guardrails Proxy."""
+"""Proxy configuration module for Agentic AI Security Firewall & Guardrails Proxy."""
 
 import os
 from functools import lru_cache
@@ -675,6 +675,15 @@ class ProxySettings(BaseSettings):
     ENABLE_RAG_FRESHNESS_TTL_GUARD: bool = Field(
         default=True,
         description="Enable RAG knowledge base freshness TTL eviction guard"
+    )
+    # v4.7 Autonomous Multi-Agent Mesh Governance & MCP Zero-Trust Runtime
+    ENABLE_MCP_TOOL_SHADOWING_GUARD: bool = Field(
+        default=True,
+        description="Enable MCP tool shadowing and schema poisoning guard"
+    )
+    ENABLE_A2A_CONTRACT_ATTESTATION_GUARD: bool = Field(
+        default=True,
+        description="Enable Agent-to-Agent capability contract attestation guard"
     )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
