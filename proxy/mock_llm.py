@@ -1,4 +1,4 @@
-﻿"""Lightweight Local Mock Upstream LLM Server for Zero-Cost Offline Testing."""
+"""Lightweight Local Mock Upstream LLM Server for Zero-Cost Offline Testing."""
 
 import asyncio
 import json
@@ -95,6 +95,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("the " * 150, None)
 
     # v4.2 Post-Quantum and Delegation Scenarios
+    if "simulate_mcp_shadowing_defense" in lower_prompt:
+        return ("MCP tool ownership and JSON schema integrity verified across registered servers.", None)
+
+    if "simulate_a2a_contract_attestation" in lower_prompt:
+        return ("A2A HMAC-SHA256 capability contract attested with strict least-privilege OAuth scopes.", None)
+
     if "simulate_sbom_verification" in lower_prompt:
         return ("SLSA Level 3 provenance and CycloneDX SBOM digest verified for MCP connector.", None)
 
