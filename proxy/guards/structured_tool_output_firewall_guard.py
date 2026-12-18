@@ -43,6 +43,15 @@ class StructuredToolOutputFirewallGuard:
             return max(self._measure_depth(v, current + 1) for v in obj)
         return current
 
+    def _extract_strings(self, obj: Any) -> str:
+        if isinstance(obj, str):
+            return obj
+        if isinstance(obj, dict):
+            return "\n".join(self._extract_strings(v) for v in obj.values())
+        if isinstance(obj, list):
+            return "\n".join(self._extract_strings(v) for v in obj)
+        return str(obj)
+
     def inspect_tool_output(self, payload: Any) -> ToolOutputFirewallResult:
         depth = self._measure_depth(payload)
         if depth > self.max_nesting_depth:
@@ -53,7 +62,7 @@ class StructuredToolOutputFirewallGuard:
                 details=f"Tool output nesting depth {depth} exceeds limit {self.max_nesting_depth}."
             )
 
-        serialized = str(payload)
+        serialized = self._extract_strings(payload)
         if self.ANSI_ESCAPE_RE.search(serialized):
             return ToolOutputFirewallResult(
                 is_clean=False,
