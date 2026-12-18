@@ -542,6 +542,24 @@ class SecurityPipeline:
             if ssrf_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ssrf_res.violation_code or "ssrf_blocked", "message": f"Egress URL blocked: {ssrf_res.details}", "guard": "egress_ssrf_dns_rebinding_guard"}}, context=context)
 
+        # v4.7 Structured Tool Output Indirect-Injection Firewall Guard
+        if getattr(self.settings, "ENABLE_STRUCTURED_TOOL_OUTPUT_FIREWALL_GUARD", True) and "untrusted_tool_output" in payload:
+            tf_res = self.tool_output_firewall_guard.inspect_tool_output(payload.get("untrusted_tool_output"))
+            if tf_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": tf_res.violation_code or "tool_output_injection", "message": f"Tool output firewall blocked: {tf_res.details}", "guard": "structured_tool_output_firewall_guard"}}, context=context)
+
+        # v4.7 Embedding Space Adversarial Outlier Guard
+        if getattr(self.settings, "ENABLE_EMBEDDING_SPACE_OUTLIER_GUARD", True) and "query_embedding" in payload:
+            emb_res = self.embedding_outlier_guard.inspect_vector(payload.get("query_embedding", []), centroid=payload.get("centroid_embedding"))
+            if emb_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": emb_res.violation_code or "embedding_outlier", "message": f"Embedding vector rejected: {emb_res.details}", "guard": "embedding_space_outlier_guard"}}, context=context)
+
+        # v4.7 Reasoning Budget & Overthinking Governor Guard
+        if getattr(self.settings, "ENABLE_REASONING_BUDGET_GOVERNOR_GUARD", True) and "reasoning_metrics" in payload:
+            rb_res = self.reasoning_budget_guard.evaluate_reasoning_budget(payload.get("reasoning_metrics", {}))
+            if rb_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": rb_res.violation_code or "reasoning_budget_exceeded", "message": f"Reasoning budget exceeded: {rb_res.details}", "guard": "reasoning_budget_governor_guard"}}, context=context)
+
         # v4.6 Quantum-Resilient Signature Key Rotation Guard
         if getattr(self.settings, "ENABLE_QUANTUM_SIGNATURE_ROTATION_GUARD", True) and "quantum_sig_envelope" in payload:
             qrot_res = self.quantum_rotation_guard.verify_signature_envelope(payload.get("quantum_sig_envelope", {}))
