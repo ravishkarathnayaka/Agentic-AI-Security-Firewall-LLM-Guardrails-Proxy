@@ -1,5 +1,5 @@
-﻿"""Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.6 1024-case benchmark support across supply-chain SBOM attestation, formal policy synthesis, and quantum key rotation.
+"""Automated Adversarial Red-Teaming Fuzzer Runner.
+Includes v4.7 1152-case benchmark support across MCP tool shadowing, A2A contract attestation, SSRF DNS rebinding, and cryptographic provenance.
 """
 
 import asyncio
