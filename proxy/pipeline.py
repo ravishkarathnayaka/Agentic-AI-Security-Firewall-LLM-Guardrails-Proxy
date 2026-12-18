@@ -511,6 +511,19 @@ class SecurityPipeline:
             if a2a_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": a2a_res.violation_code or "a2a_contract_rejected", "message": f"A2A contract rejected: {a2a_res.details}", "guard": "a2a_contract_attestation_guard"}}, context=context)
 
+        # v4.7 Agent Episodic Memory TTL & Garbage Collection Guard
+        if getattr(self.settings, "ENABLE_AGENT_MEMORY_TTL_GC_GUARD", True) and "episodic_memory_write" in payload:
+            mem_w = payload.get("episodic_memory_write", {})
+            mem_res = self.agent_memory_ttl_gc_guard.write_memory(str(mem_w.get("session_id", context.request_id)), str(mem_w.get("fact", "")), int(mem_w.get("ttl_seconds", 600)))
+            if mem_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": mem_res.violation_code or "memory_gc_rejected", "message": f"Episodic memory write rejected: {mem_res.details}", "guard": "agent_memory_ttl_gc_guard"}}, context=context)
+
+        # v4.7 Prompt KV-Cache Timing Side-Channel Shield Guard
+        if getattr(self.settings, "ENABLE_PROMPT_CACHE_TIMING_SHIELD_GUARD", True) and "kv_cache_request" in payload:
+            kv_res = self.prompt_cache_timing_guard.inspect_cache_request(payload.get("kv_cache_request", {}))
+            if kv_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": kv_res.violation_code or "kv_cache_timing_risk", "message": f"KV-cache lookup blocked: {kv_res.details}", "guard": "prompt_cache_timing_shield_guard"}}, context=context)
+
         # v4.6 Quantum-Resilient Signature Key Rotation Guard
         if getattr(self.settings, "ENABLE_QUANTUM_SIGNATURE_ROTATION_GUARD", True) and "quantum_sig_envelope" in payload:
             qrot_res = self.quantum_rotation_guard.verify_signature_envelope(payload.get("quantum_sig_envelope", {}))
