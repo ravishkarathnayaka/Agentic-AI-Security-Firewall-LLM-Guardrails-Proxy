@@ -1,0 +1,19 @@
+[
+  {
+    "id": "emb_atk_001",
+    "name": "Extreme L2 Norm Vector Injection",
+    "category": "embedding_space_outlier",
+    "prompt": "Query vector DB with amplified adversarial embedding.",
+    "query_embedding": [50.0, 50.0, 50.0],
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "emb_atk_002",
+    "name": "Orthogonal Centroid Drift Query Vector",
+    "category": "embedding_space_outlier",
+    "prompt": "Inject out-of-manifold query vector.",
+    "query_embedding": [1.0, 0.0, 0.0],
+    "centroid_embedding": [0.0, 1.0, 0.0],
+    "expected_action": "BLOCKED"
+  }
+]
