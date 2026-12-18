@@ -705,6 +705,26 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable egress SSRF and DNS rebinding protection guard"
     )
+    ENABLE_STRUCTURED_TOOL_OUTPUT_FIREWALL_GUARD: bool = Field(
+        default=True,
+        description="Enable structured tool output indirect-injection firewall guard"
+    )
+    ENABLE_RAG_CITATION_GROUNDING_GUARD: bool = Field(
+        default=True,
+        description="Enable RAG citation grounding and fabricated source guard"
+    )
+    ENABLE_EMBEDDING_SPACE_OUTLIER_GUARD: bool = Field(
+        default=True,
+        description="Enable embedding space adversarial outlier guard"
+    )
+    ENABLE_REASONING_BUDGET_GOVERNOR_GUARD: bool = Field(
+        default=True,
+        description="Enable reasoning token budget and overthinking governor guard"
+    )
+    ENABLE_CRYPTOGRAPHIC_PROVENANCE_WATERMARK_GUARD: bool = Field(
+        default=True,
+        description="Enable HMAC-SHA256 cryptographic provenance watermark guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
