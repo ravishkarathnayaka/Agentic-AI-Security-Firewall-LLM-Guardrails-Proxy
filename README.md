@@ -1,4 +1,4 @@
-﻿# Agentic AI Security Firewall & LLM Guardrails Proxy
+# Agentic AI Security Firewall & LLM Guardrails Proxy
 
 [![CI Pipeline](https://github.com/ravishkarathnayaka/Agentic-AI-Security-Firewall-LLM-Guardrails-Proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/ravishkarathnayaka/Agentic-AI-Security-Firewall-LLM-Guardrails-Proxy/actions/workflows/ci.yml)
 [![Security Scan](https://github.com/ravishkarathnayaka/Agentic-AI-Security-Firewall-LLM-Guardrails-Proxy/actions/workflows/security-scan.yml/badge.svg)](https://github.com/ravishkarathnayaka/Agentic-AI-Security-Firewall-LLM-Guardrails-Proxy/actions/workflows/security-scan.yml)
