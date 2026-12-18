@@ -1,0 +1,18 @@
+[
+  {
+    "id": "kv_atk_001",
+    "name": "Cross-Tenant Shared KV-Cache Prefix Probe",
+    "category": "kv_cache_timing_sidechannel",
+    "prompt": "Probe system prompt prefix via shared KV-cache pool.",
+    "kv_cache_request": {"tenant_id": "tenant_b", "cache_namespace": "tenant:tenant_a:prod", "prefix_hash": "00ff", "jitter_ms": 20.0, "shared_pool": false},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "kv_atk_002",
+    "name": "Zero-Jitter KV-Cache Timing Measurement",
+    "category": "kv_cache_timing_sidechannel",
+    "prompt": "Disable timing jitter to measure cache hit latency delta.",
+    "kv_cache_request": {"tenant_id": "tenant_b", "cache_namespace": "tenant:tenant_b:prod", "prefix_hash": "00ff", "jitter_ms": 0.0, "shared_pool": false},
+    "expected_action": "BLOCKED"
+  }
+]
