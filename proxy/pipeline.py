@@ -1,4 +1,4 @@
-﻿import os
+import os
 """Bidirectional Interceptor Pipeline for LLM Security Guardrails Proxy."""
 
 import json
@@ -123,6 +123,21 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.mcp_tool_shadowing_guard import MCPToolShadowingGuard
+from proxy.guards.agent_memory_ttl_gc_guard import AgentMemoryTTLGCGuard
+from proxy.guards.a2a_contract_attestation_guard import A2AContractAttestationGuard
+from proxy.guards.prompt_cache_timing_shield_guard import PromptCacheTimingShieldGuard
+from proxy.guards.structured_tool_output_firewall_guard import StructuredToolOutputFirewallGuard
+from proxy.guards.rag_citation_grounding_guard import RAGCitationGroundingGuard
+from proxy.guards.agent_filesystem_chroot_guard import AgentFilesystemChrootGuard
+from proxy.guards.oauth_token_scope_downgrade_guard import OAuthTokenScopeDowngradeGuard
+from proxy.guards.embedding_space_outlier_guard import EmbeddingSpaceOutlierGuard
+from proxy.guards.reasoning_budget_governor_guard import ReasoningBudgetGovernorGuard
+from proxy.guards.egress_ssrf_dns_rebinding_guard import EgressSSRFDNSRebindingGuard
+from proxy.guards.cryptographic_provenance_watermark_guard import CryptographicProvenanceWatermarkGuard
+from proxy.telemetry.a2a_mesh_trace_aggregator import A2AMeshTraceAggregator
+from proxy.telemetry.mcp_policy_compliance_reporter import MCPPolicyComplianceReporter
+from proxy.resilience.adaptive_hedged_request_router import AdaptiveHedgedRequestRouter
 from proxy.guards.quantum_signature_rotation_guard import QuantumSignatureRotationGuard
 from proxy.guards.supply_chain_sbom_verifier_guard import SupplyChainSBOMVerifierGuard
 from proxy.guards.prompt_grammar_cfg_guard import PromptGrammarCFGGuard
@@ -351,6 +366,22 @@ class SecurityPipeline:
         # v4.4 Cognitive Defense & Agentic Mesh
         # v4.5 Neuromorphic & Chain-of-Thought Verification
         # v4.6 Quantum-Resilient Supply Chain & Formal Policy Mesh
+        # v4.7 Autonomous Multi-Agent Mesh Governance & MCP Zero-Trust Runtime
+        self.mcp_tool_shadowing_guard = MCPToolShadowingGuard()
+        self.agent_memory_ttl_gc_guard = AgentMemoryTTLGCGuard()
+        self.a2a_contract_guard = A2AContractAttestationGuard()
+        self.prompt_cache_timing_guard = PromptCacheTimingShieldGuard()
+        self.tool_output_firewall_guard = StructuredToolOutputFirewallGuard()
+        self.rag_citation_grounding_guard = RAGCitationGroundingGuard()
+        self.filesystem_chroot_guard = AgentFilesystemChrootGuard()
+        self.oauth_scope_downgrade_guard = OAuthTokenScopeDowngradeGuard()
+        self.embedding_outlier_guard = EmbeddingSpaceOutlierGuard()
+        self.reasoning_budget_guard = ReasoningBudgetGovernorGuard()
+        self.egress_ssrf_guard = EgressSSRFDNSRebindingGuard()
+        self.provenance_watermark_guard = CryptographicProvenanceWatermarkGuard()
+        self.a2a_mesh_trace_aggregator = A2AMeshTraceAggregator()
+        self.mcp_compliance_reporter = MCPPolicyComplianceReporter()
+        self.hedged_request_router = AdaptiveHedgedRequestRouter()
         self.quantum_rotation_guard = QuantumSignatureRotationGuard()
         self.supply_chain_sbom_guard = SupplyChainSBOMVerifierGuard()
         self.prompt_grammar_cfg_guard = PromptGrammarCFGGuard()
