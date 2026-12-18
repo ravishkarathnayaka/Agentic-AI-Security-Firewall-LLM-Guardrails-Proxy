@@ -3238,7 +3238,7 @@ class SecurityPipeline:
             context=context
         )
 
-        def apply_v42_outbound_guards(self, context: PipelineContext, response_data: Dict[str, Any]) -> Dict[str, Any]:
+    def apply_v42_outbound_guards(self, context: PipelineContext, response_data: Dict[str, Any]) -> Dict[str, Any]:
         """Apply v4.2 adaptive timing jitter and self-healing telemetry."""
         if getattr(self.settings, "ENABLE_ADAPTIVE_TIMING_JITTER_GUARD", True):
             elapsed_ms = (time.time() - context.start_time) * 1000.0
@@ -3266,13 +3266,13 @@ class SecurityPipeline:
             tool_calls = msg.get("tool_calls", [])
 
             # v4.7 RAG Citation Grounding & Cryptographic Provenance Watermark
-            if getattr(self.settings, "ENABLE_RAG_CITATION_GROUNDING_GUARD", True) and content and "retrieved_citation_ids" in response_data:
-                cit_res = self.rag_citation_grounding_guard.verify_citations(content, response_data.get("retrieved_citation_ids", []))
+            if getattr(self.settings, "ENABLE_RAG_CITATION_GROUNDING_GUARD", True) and content and "retrieved_citation_ids" in response_json:
+                cit_res = self.rag_citation_grounding_guard.verify_citations(content, response_json.get("retrieved_citation_ids", []))
                 if cit_res.is_blocked:
                     return OutboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": cit_res.violation_code or "fabricated_citation", "message": f"Citation grounding failed: {cit_res.details}", "guard": "rag_citation_grounding_guard"}})
 
             if getattr(self.settings, "ENABLE_CRYPTOGRAPHIC_PROVENANCE_WATERMARK_GUARD", True) and content:
-                response_data["provenance_watermark"] = self.provenance_watermark_guard.generate_watermark(context.request_id, content)
+                response_json["provenance_watermark"] = self.provenance_watermark_guard.generate_watermark(context.request_id, content)
 
             # v4.6 Structured Egress DLP Redaction Guard
             if getattr(self.settings, "ENABLE_EGRESS_DLP_REDACTION_GUARD", True) and content:
