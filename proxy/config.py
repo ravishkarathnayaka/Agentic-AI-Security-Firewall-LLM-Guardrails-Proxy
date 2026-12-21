@@ -734,6 +734,22 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable SQL and GraphQL AST query cost and mutation guard"
     )
+    ENABLE_WASM_SANDBOX_FUEL_GUARD: bool = Field(
+        default=True,
+        description="Enable WebAssembly (WASM) sandbox capability fuel guard"
+    )
+    ENABLE_SOVEREIGN_DATA_RESIDENCY_GUARD: bool = Field(
+        default=True,
+        description="Enable sovereign data residency and geo-fencing egress guard"
+    )
+    ENABLE_BROWSER_DOM_INJECTION_GUARD: bool = Field(
+        default=True,
+        description="Enable browser-use DOM indirect prompt injection guard"
+    )
+    ENABLE_GUI_ACTION_BOUNDARY_GUARD: bool = Field(
+        default=True,
+        description="Enable computer-use GUI action coordinate boundary guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
