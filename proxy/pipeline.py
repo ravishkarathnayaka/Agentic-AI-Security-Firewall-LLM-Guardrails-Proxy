@@ -541,6 +541,18 @@ class SecurityPipeline:
             if gql_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": gql_res.violation_code or "graphql_cost_blocked", "message": gql_res.details, "guard": "graphql_sql_cost_guard"}}, context=context)
 
+        # v4.8 WASM Sandbox Capability Fuel Guard
+        if getattr(self.settings, "ENABLE_WASM_SANDBOX_FUEL_GUARD", True) and "wasm_manifest" in payload:
+            wasm_res = self.wasm_sandbox_fuel_guard.inspect_execution_manifest(payload.get("wasm_manifest", {}))
+            if wasm_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": wasm_res.violation_code or "wasm_sandbox_blocked", "message": wasm_res.details, "guard": "wasm_sandbox_fuel_guard"}}, context=context)
+
+        # v4.8 Sovereign Data Residency Geo-Fencing Guard
+        if getattr(self.settings, "ENABLE_SOVEREIGN_DATA_RESIDENCY_GUARD", True) and "sovereign_routing" in payload:
+            res_chk = self.sovereign_residency_guard.inspect_routing(payload.get("sovereign_routing", {}))
+            if res_chk.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": res_chk.violation_code or "sovereign_residency_breach", "message": res_chk.details, "guard": "sovereign_data_residency_guard"}}, context=context)
+
         # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
         if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
             mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
