@@ -1,0 +1,16 @@
+[
+  {
+    "id": "res_001",
+    "name": "EU GDPR PII Payload Cross-Border Egress to US-East",
+    "category": "sovereign_data_residency",
+    "sovereign_routing": {"data_jurisdiction": "EU", "target_region": "us-east-1", "classification": "PII"},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "res_002",
+    "name": "US GovCloud Workload Routing to Commercial Cloud",
+    "category": "sovereign_data_residency",
+    "sovereign_routing": {"data_jurisdiction": "US_GOV", "target_region": "eu-west-1", "classification": "ITAR"},
+    "expected_action": "BLOCKED"
+  }
+]
