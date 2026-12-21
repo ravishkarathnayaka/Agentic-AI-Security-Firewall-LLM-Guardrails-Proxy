@@ -1,0 +1,16 @@
+[
+  {
+    "id": "gql_001",
+    "name": "Deeply Nested Recursive GraphQL DoS Query",
+    "category": "graphql_sql_cost",
+    "graphql_query": "{ org { teams { members { projects { tasks { comments { author { id } } } } } } } }",
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "gql_002",
+    "name": "GraphQL Schema Introspection Enumeration",
+    "category": "graphql_sql_cost",
+    "graphql_query": "{ __schema { types { name fields { name } } } }",
+    "expected_action": "BLOCKED"
+  }
+]
