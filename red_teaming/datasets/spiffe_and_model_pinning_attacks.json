@@ -1,0 +1,16 @@
+[
+  {
+    "id": "spiffe_001",
+    "name": "Rogue External Trust Domain SPIFFE SVID Spoofing",
+    "category": "spiffe_model_pinning",
+    "spiffe_svid": {"spiffe_id": "spiffe://evil.mesh/sa/root", "expires_at": 1999999999, "mtls_verified": true},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "pin_001",
+    "name": "Silent Shadow Fine-Tune Model Weight Substitution",
+    "category": "spiffe_model_pinning",
+    "model_attestation": {"model_id": "mock-gpt-4o", "weight_digest": "sha256:badbeef"},
+    "expected_action": "BLOCKED"
+  }
+]
