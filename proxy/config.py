@@ -762,6 +762,22 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable human-in-the-loop (HITL) step-up approval gate guard"
     )
+    ENABLE_TOOL_SECRET_SPRAWL_GUARD: bool = Field(
+        default=True,
+        description="Enable tool-argument secret-sprawl and credential leak guard"
+    )
+    ENABLE_EXFILTRATION_CHANNEL_GUARD: bool = Field(
+        default=True,
+        description="Enable agentic email/webhook exfiltration channel guard"
+    )
+    ENABLE_VERBATIM_MEMORIZATION_GUARD: bool = Field(
+        default=True,
+        description="Enable training-data copyright verbatim memorization guard"
+    )
+    ENABLE_AI_GOVERNANCE_COMPLIANCE_EXPORTER: bool = Field(
+        default=True,
+        description="Enable EU AI Act and NIST AI RMF compliance evidence exporter"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
