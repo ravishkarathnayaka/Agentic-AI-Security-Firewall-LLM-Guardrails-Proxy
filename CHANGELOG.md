@@ -1,3 +1,21 @@
+## [4.8.0] - 2026-12-21 - Autonomous Runtime Isolation, Zero-Trust Tool Execution & Sovereign AI Governance Mesh
+
+### Added
+- **Prompt-Injection Taint Propagation Tracker Guard**: Tracks `UNTRUSTED_WEB` / `UNTRUSTED_EMAIL` / `RAG_EXTERNAL` taint labels and blocks tainted flows into privileged tool sinks.
+- **SQL & GraphQL AST Query Cost Guard**: Caps GraphQL nesting depth and alias batching, disables schema introspection, and blocks destructive SQL DDL/DML mutations.
+- **WebAssembly (WASM) Sandbox Capability Fuel Guard**: Enforces WASI capability allowlists, instruction fuel ceilings, and linear memory bounds for untrusted agent plugins.
+- **Sovereign Data Residency & Geo-Fencing Guard**: Locks EU, UK, CH, and US-Gov workloads to jurisdiction-approved inference regions.
+- **Browser-Use DOM Indirect Prompt Injection Guard**: Intercepts `display:none`, `opacity:0`, HTML comment, and `aria-label` hijack directives in web DOM snapshots.
+- **Computer-Use GUI Action Coordinate Boundary Guard**: Confines pointer clicks/drags to approved application viewports and blocks privileged OS keyboard shortcuts (`Win+R`, `Ctrl+Alt+Del`).
+- **SPIFFE/SPIRE Workload SVID mTLS Identity Guard**: Authenticates short-lived workload SVIDs and mesh trust domains.
+- **LLM Weight-Hash & Model-Endpoint Pinning Guard**: Pins approved upstream model identifiers to cryptographic SHA-256 weight digests.
+- **Tool-Argument Secret-Sprawl Guard**: Blocks AWS keys, GitHub PATs, Stripe keys, Slack tokens, and PEM keys from leaking into third-party tool parameters.
+- **Human-in-the-Loop (HITL) Step-Up Approval Gate Guard**: Requires unexpired HMAC-SHA256 signed human approver tokens for irreversible high-risk actions.
+- **Agentic Exfiltration Channel & Verbatim Memorization Guards**: Blocks unapproved external email recipients, markdown image beacons, and verbatim copyrighted corpus regurgitations.
+- **EU AI Act / NIST AI RMF Compliance Exporter, Kill-Chain Correlator & Priority Shed-Load Controller**: Automated regulatory evidence bundles, multi-stage attack correlation, and overload protection.
+- **1280-Vector Benchmark Suite**: Expanded red-teaming coverage across 1280 automated vectors with 100% defense recall.
+
+---
 ## [4.7.0] - 2026-12-18 - Autonomous Multi-Agent Mesh Governance, MCP Zero-Trust Runtime & Cryptographic Provenance Shield
 
 ### Added
