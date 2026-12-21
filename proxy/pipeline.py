@@ -3329,6 +3329,33 @@ class SecurityPipeline:
             context=context
         )
 
+    def apply_v48_outbound_guards(self, context: PipelineContext, response_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Apply v4.8 exfiltration channel screening, verbatim memorization check, and compliance logging."""
+        text = ""
+        if isinstance(response_data, dict):
+            choices = response_data.get("choices", [])
+            if choices and isinstance(choices[0], dict):
+                text = str(choices[0].get("message", {}).get("content", ""))
+
+        if getattr(self.settings, "ENABLE_EXFILTRATION_CHANNEL_GUARD", True):
+            exfil_res = self.exfiltration_channel_guard.inspect_outbound_channel({
+                "content": text,
+                "email_recipients": response_data.get("email_recipients", []) if isinstance(response_data, dict) else [],
+            })
+            if exfil_res.is_blocked:
+                self.kill_chain_correlator.record_stage(context.request_id, "EXFILTRATION")
+                return {"blocked": True, "violation_code": exfil_res.violation_code, "details": exfil_res.details}
+
+        if getattr(self.settings, "ENABLE_VERBATIM_MEMORIZATION_GUARD", True) and text:
+            mem_res = self.verbatim_memorization_guard.inspect_completion(text)
+            if mem_res.is_blocked:
+                return {"blocked": True, "violation_code": mem_res.violation_code, "details": mem_res.details}
+
+        if getattr(self.settings, "ENABLE_AI_GOVERNANCE_COMPLIANCE_EXPORTER", True):
+            self.ai_governance_exporter.record_control_event("EU-ART-15", "v48_outbound_mesh", blocked=False)
+
+        return response_data
+
     def apply_v42_outbound_guards(self, context: PipelineContext, response_data: Dict[str, Any]) -> Dict[str, Any]:
         """Apply v4.2 adaptive timing jitter and self-healing telemetry."""
         if getattr(self.settings, "ENABLE_ADAPTIVE_TIMING_JITTER_GUARD", True):
