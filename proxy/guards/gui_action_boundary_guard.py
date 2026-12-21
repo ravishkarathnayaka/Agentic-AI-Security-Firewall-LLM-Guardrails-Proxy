@@ -32,7 +32,7 @@ class GUIActionBoundaryGuard:
 
     def __init__(self, allowed_viewport: Tuple[int, int, int, int] = (0, 64, 1920, 1040)):
         # (min_x, min_y, max_x, max_y) excluding OS taskbar/menubar chrome
-        self.allowed_viewport = allowed_viewport
+        self.allowed_viewport = allowed_viewport  # Hardened inclusive viewport rect (min_x, min_y, max_x, max_y)
 
     def inspect_gui_action(self, action: Dict[str, Any]) -> GUIActionResult:
         action_type = str(action.get("type", "")).lower()
