@@ -123,6 +123,21 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.taint_propagation_tracker_guard import TaintPropagationTrackerGuard
+from proxy.guards.graphql_sql_cost_guard import GraphQLSQLCostGuard
+from proxy.guards.wasm_sandbox_fuel_guard import WASMSandboxFuelGuard
+from proxy.guards.sovereign_data_residency_guard import SovereignDataResidencyGuard
+from proxy.guards.browser_dom_injection_guard import BrowserDOMInjectionGuard
+from proxy.guards.gui_action_boundary_guard import GUIActionBoundaryGuard
+from proxy.guards.spiffe_svid_identity_guard import SPIFFESVIDIdentityGuard
+from proxy.guards.model_endpoint_pinning_guard import ModelEndpointPinningGuard
+from proxy.guards.tool_secret_sprawl_guard import ToolSecretSprawlGuard
+from proxy.guards.hitl_step_up_approval_guard import HITLStepUpApprovalGuard
+from proxy.guards.exfiltration_channel_guard import ExfiltrationChannelGuard
+from proxy.guards.verbatim_memorization_guard import VerbatimMemorizationGuard
+from proxy.telemetry.ai_governance_compliance_exporter import AIGovernanceComplianceExporter
+from proxy.telemetry.kill_chain_correlator import KillChainCorrelator
+from proxy.resilience.priority_admission_controller import PriorityAdmissionController
 from proxy.guards.mcp_tool_shadowing_guard import MCPToolShadowingGuard
 from proxy.guards.agent_memory_ttl_gc_guard import AgentMemoryTTLGCGuard
 from proxy.guards.a2a_contract_attestation_guard import A2AContractAttestationGuard
@@ -367,6 +382,21 @@ class SecurityPipeline:
         # v4.5 Neuromorphic & Chain-of-Thought Verification
         # v4.6 Quantum-Resilient Supply Chain & Formal Policy Mesh
         # v4.7 Autonomous Multi-Agent Mesh Governance & MCP Zero-Trust Runtime
+        self.taint_propagation_guard = TaintPropagationTrackerGuard()
+        self.graphql_sql_cost_guard = GraphQLSQLCostGuard()
+        self.wasm_sandbox_fuel_guard = WASMSandboxFuelGuard()
+        self.sovereign_residency_guard = SovereignDataResidencyGuard()
+        self.browser_dom_injection_guard = BrowserDOMInjectionGuard()
+        self.gui_action_boundary_guard = GUIActionBoundaryGuard()
+        self.spiffe_svid_guard = SPIFFESVIDIdentityGuard()
+        self.model_endpoint_pinning_guard = ModelEndpointPinningGuard()
+        self.tool_secret_sprawl_guard = ToolSecretSprawlGuard()
+        self.hitl_approval_guard = HITLStepUpApprovalGuard()
+        self.exfiltration_channel_guard = ExfiltrationChannelGuard()
+        self.verbatim_memorization_guard = VerbatimMemorizationGuard()
+        self.ai_governance_exporter = AIGovernanceComplianceExporter()
+        self.kill_chain_correlator = KillChainCorrelator()
+        self.priority_admission_controller = PriorityAdmissionController()
         self.mcp_tool_shadowing_guard = MCPToolShadowingGuard()
         self.agent_memory_ttl_gc_guard = AgentMemoryTTLGCGuard()
         self.a2a_contract_guard = A2AContractAttestationGuard()
