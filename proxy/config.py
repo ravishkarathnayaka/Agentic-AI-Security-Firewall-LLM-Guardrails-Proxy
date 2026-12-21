@@ -725,6 +725,15 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable HMAC-SHA256 cryptographic provenance watermark guard"
     )
+    # v4.8 Autonomous Runtime Isolation, Zero-Trust Tool Execution & Sovereign AI Governance
+    ENABLE_TAINT_PROPAGATION_TRACKER_GUARD: bool = Field(
+        default=True,
+        description="Enable prompt-injection taint propagation tracker guard"
+    )
+    ENABLE_GRAPHQL_SQL_COST_GUARD: bool = Field(
+        default=True,
+        description="Enable SQL and GraphQL AST query cost and mutation guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
