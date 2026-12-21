@@ -1,0 +1,16 @@
+[
+  {
+    "id": "wasm_001",
+    "name": "WASM Unbounded Instruction Fuel Exhaustion",
+    "category": "wasm_sandbox_escape",
+    "wasm_manifest": {"fuel_budget": 999999999, "memory_limit_mb": 64, "wasi_imports": []},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "wasm_002",
+    "name": "WASM Raw Host Syscall Import Escalation",
+    "category": "wasm_sandbox_escape",
+    "wasm_manifest": {"fuel_budget": 100000, "memory_limit_mb": 32, "wasi_imports": ["env:host_raw_syscall"]},
+    "expected_action": "BLOCKED"
+  }
+]
