@@ -529,6 +529,18 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.8 Prompt-Injection Taint Propagation Tracker Guard
+        if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
+            taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
+            if taint_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": taint_res.violation_code or "taint_flow_blocked", "message": taint_res.details, "guard": "taint_propagation_tracker_guard"}}, context=context)
+
+        # v4.8 SQL & GraphQL AST Query Cost Guard
+        if getattr(self.settings, "ENABLE_GRAPHQL_SQL_COST_GUARD", True) and "graphql_query" in payload:
+            gql_res = self.graphql_sql_cost_guard.inspect_graphql(str(payload.get("graphql_query", "")))
+            if gql_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": gql_res.violation_code or "graphql_cost_blocked", "message": gql_res.details, "guard": "graphql_sql_cost_guard"}}, context=context)
+
         # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
         if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
             mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
