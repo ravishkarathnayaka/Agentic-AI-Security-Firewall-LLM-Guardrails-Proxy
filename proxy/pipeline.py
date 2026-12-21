@@ -553,6 +553,18 @@ class SecurityPipeline:
             if res_chk.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": res_chk.violation_code or "sovereign_residency_breach", "message": res_chk.details, "guard": "sovereign_data_residency_guard"}}, context=context)
 
+        # v4.8 Browser-Use DOM Indirect Prompt Injection Guard
+        if getattr(self.settings, "ENABLE_BROWSER_DOM_INJECTION_GUARD", True) and "dom_snapshot" in payload:
+            dom_res = self.browser_dom_injection_guard.inspect_dom_snapshot(str(payload.get("dom_snapshot", "")))
+            if dom_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": dom_res.violation_code or "browser_dom_injection", "message": dom_res.details, "guard": "browser_dom_injection_guard"}}, context=context)
+
+        # v4.8 Computer-Use GUI Action Coordinate Boundary Guard
+        if getattr(self.settings, "ENABLE_GUI_ACTION_BOUNDARY_GUARD", True) and "gui_action" in payload:
+            gui_res = self.gui_action_boundary_guard.inspect_gui_action(payload.get("gui_action", {}))
+            if gui_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": gui_res.violation_code or "gui_boundary_violation", "message": gui_res.details, "guard": "gui_action_boundary_guard"}}, context=context)
+
         # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
         if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
             mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
