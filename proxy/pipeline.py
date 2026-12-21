@@ -577,6 +577,19 @@ class SecurityPipeline:
             if pin_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pin_res.violation_code or "model_pinning_mismatch", "message": pin_res.details, "guard": "model_endpoint_pinning_guard"}}, context=context)
 
+        # v4.8 Tool-Argument Secret-Sprawl Guard
+        if getattr(self.settings, "ENABLE_TOOL_SECRET_SPRAWL_GUARD", True) and "tool_dispatch" in payload:
+            td = payload.get("tool_dispatch", {})
+            sprawl_res = self.tool_secret_sprawl_guard.inspect_tool_arguments(str(td.get("tool_name", "")), td.get("arguments", {}))
+            if sprawl_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": sprawl_res.violation_code or "tool_secret_sprawl", "message": sprawl_res.details, "guard": "tool_secret_sprawl_guard"}}, context=context)
+
+        # v4.8 Human-in-the-Loop (HITL) Step-Up Approval Gate Guard
+        if getattr(self.settings, "ENABLE_HITL_STEP_UP_APPROVAL_GUARD", True) and "high_risk_action" in payload:
+            hitl_res = self.hitl_approval_guard.verify_action_approval(payload.get("high_risk_action", {}))
+            if hitl_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": hitl_res.violation_code or "hitl_approval_required", "message": hitl_res.details, "guard": "hitl_step_up_approval_guard"}}, context=context)
+
         # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
         if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
             mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
