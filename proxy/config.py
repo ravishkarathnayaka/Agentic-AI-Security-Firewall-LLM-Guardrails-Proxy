@@ -750,6 +750,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable computer-use GUI action coordinate boundary guard"
     )
+    ENABLE_SPIFFE_SVID_IDENTITY_GUARD: bool = Field(
+        default=True,
+        description="Enable SPIFFE/SPIRE workload SVID mTLS identity guard"
+    )
+    ENABLE_MODEL_ENDPOINT_PINNING_GUARD: bool = Field(
+        default=True,
+        description="Enable LLM weight-hash and model-endpoint pinning guard"
+    )
+    ENABLE_HITL_STEP_UP_APPROVAL_GUARD: bool = Field(
+        default=True,
+        description="Enable human-in-the-loop (HITL) step-up approval gate guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
