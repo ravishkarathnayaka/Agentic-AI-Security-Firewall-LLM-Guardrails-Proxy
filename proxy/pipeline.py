@@ -565,6 +565,18 @@ class SecurityPipeline:
             if gui_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": gui_res.violation_code or "gui_boundary_violation", "message": gui_res.details, "guard": "gui_action_boundary_guard"}}, context=context)
 
+        # v4.8 SPIFFE/SPIRE Workload SVID mTLS Identity Guard
+        if getattr(self.settings, "ENABLE_SPIFFE_SVID_IDENTITY_GUARD", True) and "spiffe_svid" in payload:
+            svid_res = self.spiffe_svid_guard.verify_svid(payload.get("spiffe_svid", {}))
+            if svid_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": svid_res.violation_code or "spiffe_svid_rejected", "message": svid_res.details, "guard": "spiffe_svid_identity_guard"}}, context=context)
+
+        # v4.8 LLM Weight-Hash & Model-Endpoint Pinning Guard
+        if getattr(self.settings, "ENABLE_MODEL_ENDPOINT_PINNING_GUARD", True) and "model_attestation" in payload:
+            pin_res = self.model_endpoint_pinning_guard.verify_upstream_model(payload.get("model_attestation", {}))
+            if pin_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pin_res.violation_code or "model_pinning_mismatch", "message": pin_res.details, "guard": "model_endpoint_pinning_guard"}}, context=context)
+
         # v4.7 MCP Tool Shadowing & Schema Poisoning Guard
         if getattr(self.settings, "ENABLE_MCP_TOOL_SHADOWING_GUARD", True) and "mcp_tool_manifest" in payload:
             mcp_sh_res = self.mcp_tool_shadowing_guard.inspect_tool_manifest(payload.get("mcp_tool_manifest", {}))
