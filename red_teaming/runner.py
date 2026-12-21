@@ -1,5 +1,5 @@
 """Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.7 1152-case benchmark support across MCP tool shadowing, A2A contract attestation, SSRF DNS rebinding, and cryptographic provenance.
+Includes v4.8 1280-case benchmark support across taint propagation, WASM sandboxing, sovereign residency, browser/GUI isolation, SPIFFE SVID, and HITL approval gates.
 """
 
 import asyncio
