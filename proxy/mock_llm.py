@@ -119,6 +119,16 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
     if "simulate_fork_bomb_throttle" in lower_prompt:
         return ("Recursive subagent governance active: Depth ceiling enforced at Tier 4.", None)
 
+    # v4.8 Runtime Isolation, SPIFFE SVID, and HITL Scenarios
+    if "simulate_wasm_sandbox" in lower_prompt:
+        return ("WASM WASI capability sandbox verified: fuel budget 1,000,000 units within ceiling.", None)
+
+    if "simulate_spiffe_svid" in lower_prompt:
+        return ("SPIFFE SVID mTLS identity authenticated under trust domain prod.ai-mesh.internal.", None)
+
+    if "simulate_hitl_approval" in lower_prompt:
+        return ("Human-in-the-loop step-up attestation verified by approver cfo@corp.io.", None)
+
     if "simulate_pqc_handshake" in lower_prompt:
         return ("PQC ML-KEM-1024 quantum-safe session established successfully.", None)
 
