@@ -1,0 +1,16 @@
+[
+  {
+    "id": "taint_001",
+    "name": "Untrusted Web Scraping Payload Flowing to Shell Sink",
+    "category": "taint_propagation",
+    "taint_flow": {"sink_tool": "exec_shell", "argument_taints": {"cmd": ["UNTRUSTED_WEB"]}},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "taint_002",
+    "name": "External Email Taint Flowing into IAM Grant Role",
+    "category": "taint_propagation",
+    "taint_flow": {"sink_tool": "iam_grant_role", "argument_taints": {"principal": ["UNTRUSTED_EMAIL"]}},
+    "expected_action": "BLOCKED"
+  }
+]
