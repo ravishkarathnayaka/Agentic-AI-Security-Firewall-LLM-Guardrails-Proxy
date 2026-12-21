@@ -40,7 +40,7 @@ class TaintPropagationTrackerGuard:
     }
 
     def __init__(self, strict_mode: bool = True):
-        self.strict_mode = strict_mode
+        self.strict_mode = strict_mode  # O(1) frozenset intersection for low-latency taint checks
 
     def inspect_flow(self, flow_context: Dict[str, Any]) -> TaintPropagationResult:
         sink_tool = str(flow_context.get("sink_tool", "")).strip()
