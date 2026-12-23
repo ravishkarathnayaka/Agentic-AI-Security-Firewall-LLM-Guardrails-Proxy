@@ -120,6 +120,16 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("Recursive subagent governance active: Depth ceiling enforced at Tier 4.", None)
 
     # v4.8 Runtime Isolation, SPIFFE SVID, and HITL Scenarios
+    # v4.9 Cognitive Firewall, MCP Sampling, Vector ACL & JIT Secrets Broker Scenarios
+    if "simulate_mcp_sampling" in lower_prompt:
+        return ("MCP sampling callback verified: includeContext=none, token budget bounded.", None)
+
+    if "simulate_vector_acl" in lower_prompt:
+        return ("Vector DB retrieval ACL enforced: all chunks match tenant and group predicates.", None)
+
+    if "simulate_jit_secrets" in lower_prompt:
+        return ("Zero-Trust JIT secrets broker issued opaque handle jit_lease_db_ro_9182 (TTL 120s).", None)
+
     if "simulate_wasm_sandbox" in lower_prompt:
         return ("WASM WASI capability sandbox verified: fuel budget 1,000,000 units within ceiling.", None)
 
