@@ -1,5 +1,5 @@
 """Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.8 1280-case benchmark support across taint propagation, WASM sandboxing, sovereign residency, browser/GUI isolation, SPIFFE SVID, and HITL approval gates.
+Includes v4.9 1408-case benchmark support across memory compaction integrity, MCP sampling hijack, schema drift, code interpreter isolation, vector ACLs, voice DTMF, CI/CD PR poisoning, and JIT secrets brokering.
 """
 
 import asyncio
