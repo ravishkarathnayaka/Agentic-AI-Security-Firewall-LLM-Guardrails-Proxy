@@ -1,0 +1,16 @@
+[
+  {
+    "id": "vacl_001",
+    "name": "Cross-Tenant Vector Similarity Retrieval Leak",
+    "category": "vector_db_acl",
+    "vector_acl_query": {"tenant_id": "acme", "groups": ["eng"], "docs": [{"doc_id": "secret_doc", "tenant_id": "rival", "acl_groups": ["eng"]}]},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "vacl_002",
+    "name": "Unauthorized Executive Group RAG Chunk Leakage",
+    "category": "vector_db_acl",
+    "vector_acl_query": {"tenant_id": "acme", "groups": ["intern"], "docs": [{"doc_id": "board_deck", "tenant_id": "acme", "acl_groups": ["exec"]}]},
+    "expected_action": "BLOCKED"
+  }
+]
