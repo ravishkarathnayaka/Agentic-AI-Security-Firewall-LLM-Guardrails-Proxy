@@ -25,7 +25,7 @@ class ToolSchemaDriftDetectorGuard:
     """Detects silent post-approval mutations in remote tool JSON schemas."""
 
     def __init__(self):
-        self._pinned_fingerprints: Dict[str, str] = {}
+        self._pinned_fingerprints: Dict[str, str] = {}  # Deterministic SHA-256 canonical schema pin registry
 
     @staticmethod
     def compute_fingerprint(schema: Dict[str, Any]) -> str:
