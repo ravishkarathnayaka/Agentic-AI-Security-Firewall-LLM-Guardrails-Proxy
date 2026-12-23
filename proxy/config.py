@@ -815,6 +815,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable multi-agent swarm deadlock and ping-pong livelock guard"
     )
+    ENABLE_VOICE_REALTIME_DTMF_GUARD: bool = Field(
+        default=True,
+        description="Enable real-time voice agent DTMF and ultrasonic injection guard"
+    )
+    ENABLE_CICD_AGENT_PR_POISONING_GUARD: bool = Field(
+        default=True,
+        description="Enable CI/CD coding-agent PR and workflow poisoning guard"
+    )
+    ENABLE_ZERO_TRUST_SECRETS_BROKER_GUARD: bool = Field(
+        default=True,
+        description="Enable zero-trust JIT secrets broker lease guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
