@@ -1,3 +1,22 @@
+## [4.9.0] - 2026-12-23 - Autonomous Agentic Supply-Chain Zero-Trust, Confidential Compute & Cognitive Firewall Mesh
+
+### Added
+- **Agent Memory Compaction Integrity Guard**: Prevents sleeper prompt-injection directives from surviving conversation summarization cycles.
+- **MCP Sampling Callback Hijack Guard**: Restricts MCP `sampling/createMessage` cross-server context bleed, token budgets, and system prompt overrides.
+- **Remote Tool Schema Drift & Rug-Pull Detector Guard**: Pins SHA-256 fingerprints of approved tool schemas to catch mid-session mutations.
+- **Code Interpreter Egress & Host-Enumeration Isolation Guard**: Blocks raw sockets, reverse shells, and `/proc/self/environ` probing in sandboxed code.
+- **Vector DB Document-Level ACL Enforcement Guard**: Enforces tenant and security-group RBAC/ABAC predicates on every retrieved RAG chunk.
+- **Prompt Compression & Unicode Variation-Selector Smuggling Guard**: Detects hidden variation-selector clusters and high-ratio repetition compression bombs.
+- **Agent Calendar & Email Indirect Phishing Guard**: Intercepts indirect auto-forwarding and OAuth token theft directives in mail/invites.
+- **LLM Fine-Tune Dataset Poison & Lineage Verification Guard**: Requires verified curator signatures and bounded poison contamination ratios.
+- **Multi-Agent Swarm Deadlock & Ping-Pong Livelock Guard**: Detects wait-for cycles and repetitive handoff livelocks across agent swarms.
+- **Real-Time Voice Agent DTMF & Ultrasonic Injection Guard**: Filters out-of-band ultrasonic commands and spoofed DTMF control sequences.
+- **CI/CD Coding-Agent PR & Workflow Poisoning Guard**: Blocks GitHub Actions expression injections, `write-all` escalations, and CI secret curl exfiltration.
+- **Zero-Trust JIT Secrets Broker Guard**: Enforces short-lived opaque `jit_lease_*` handles (`<= 300s`) instead of raw static credentials.
+- **MITRE ATLAS Threat Mapper, Agent Blast-Radius Scorer & Canary Shadow Policy Evaluator**: Standardized SOC threat mapping, quantitative risk scoring, and non-blocking policy rollout evaluation.
+- **1408-Vector Benchmark Suite**: Expanded adversarial red-teaming coverage across 1408 automated vectors with 100% defense recall.
+
+---
 ## [4.8.0] - 2026-12-21 - Autonomous Runtime Isolation, Zero-Trust Tool Execution & Sovereign AI Governance Mesh
 
 ### Added
