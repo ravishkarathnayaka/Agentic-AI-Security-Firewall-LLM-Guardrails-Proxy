@@ -791,6 +791,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable remote tool schema drift and rug-pull detector guard"
     )
+    ENABLE_CODE_INTERPRETER_ISOLATION_GUARD: bool = Field(
+        default=True,
+        description="Enable code interpreter egress and host-enumeration isolation guard"
+    )
+    ENABLE_VECTOR_DB_ACL_GUARD: bool = Field(
+        default=True,
+        description="Enable vector database document-level ACL enforcement guard"
+    )
+    ENABLE_PROMPT_COMPRESSION_SMUGGLING_GUARD: bool = Field(
+        default=True,
+        description="Enable prompt compression and unicode variation-selector smuggling guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
