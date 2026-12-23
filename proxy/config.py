@@ -778,6 +778,19 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable EU AI Act and NIST AI RMF compliance evidence exporter"
     )
+    # v4.9 Autonomous Agentic Supply-Chain Zero-Trust & Cognitive Firewall Mesh
+    ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD: bool = Field(
+        default=True,
+        description="Enable agent memory compaction and summarization integrity guard"
+    )
+    ENABLE_MCP_SAMPLING_HIJACK_GUARD: bool = Field(
+        default=True,
+        description="Enable MCP sampling callback hijack guard"
+    )
+    ENABLE_TOOL_SCHEMA_DRIFT_GUARD: bool = Field(
+        default=True,
+        description="Enable remote tool schema drift and rug-pull detector guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
