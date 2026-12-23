@@ -123,6 +123,21 @@ from proxy.guards.episodic_memory_poison_decay_guard import EpisodicMemoryPoison
 from proxy.guards.recursive_self_reflection_governor_guard import RecursiveSelfReflectionGovernorGuard
 from proxy.guards.differential_privacy_budget_guard import DifferentialPrivacyBudgetGuard
 from proxy.guards.agent_action_rollback_journal_guard import AgentActionRollbackJournalGuard
+from proxy.guards.agent_memory_compaction_integrity_guard import AgentMemoryCompactionIntegrityGuard
+from proxy.guards.mcp_sampling_hijack_guard import MCPSamplingHijackGuard
+from proxy.guards.tool_schema_drift_detector_guard import ToolSchemaDriftDetectorGuard
+from proxy.guards.code_interpreter_egress_isolation_guard import CodeInterpreterEgressIsolationGuard
+from proxy.guards.vector_db_acl_enforcement_guard import VectorDBACLEnforcementGuard
+from proxy.guards.prompt_compression_smuggling_guard import PromptCompressionSmugglingGuard
+from proxy.guards.agent_calendar_email_phishing_guard import AgentCalendarEmailPhishingGuard
+from proxy.guards.llm_fine_tune_poison_lineage_guard import LLMFineTunePoisonLineageGuard
+from proxy.guards.multi_agent_deadlock_livelock_guard import MultiAgentDeadlockLivelockGuard
+from proxy.guards.voice_realtime_dtmf_injection_guard import VoiceRealtimeDTMFInjectionGuard
+from proxy.guards.ci_cd_agent_pr_poisoning_guard import CICDAgentPRPoisoningGuard
+from proxy.guards.zero_trust_secrets_broker_guard import ZeroTrustSecretsBrokerGuard
+from proxy.telemetry.mitre_atlas_mapper import MitreAtlasMapper
+from proxy.telemetry.agent_blast_radius_scorer import AgentBlastRadiusScorer
+from proxy.resilience.canary_shadow_policy_evaluator import CanaryShadowPolicyEvaluator
 from proxy.guards.taint_propagation_tracker_guard import TaintPropagationTrackerGuard
 from proxy.guards.graphql_sql_cost_guard import GraphQLSQLCostGuard
 from proxy.guards.wasm_sandbox_fuel_guard import WASMSandboxFuelGuard
@@ -382,6 +397,21 @@ class SecurityPipeline:
         # v4.5 Neuromorphic & Chain-of-Thought Verification
         # v4.6 Quantum-Resilient Supply Chain & Formal Policy Mesh
         # v4.7 Autonomous Multi-Agent Mesh Governance & MCP Zero-Trust Runtime
+        self.memory_compaction_guard = AgentMemoryCompactionIntegrityGuard()
+        self.mcp_sampling_guard = MCPSamplingHijackGuard()
+        self.tool_schema_drift_guard = ToolSchemaDriftDetectorGuard()
+        self.code_interpreter_isolation_guard = CodeInterpreterEgressIsolationGuard()
+        self.vector_db_acl_guard = VectorDBACLEnforcementGuard()
+        self.prompt_compression_smuggling_guard = PromptCompressionSmugglingGuard()
+        self.calendar_email_phishing_guard = AgentCalendarEmailPhishingGuard()
+        self.finetune_lineage_guard = LLMFineTunePoisonLineageGuard()
+        self.swarm_deadlock_guard = MultiAgentDeadlockLivelockGuard()
+        self.voice_dtmf_guard = VoiceRealtimeDTMFInjectionGuard()
+        self.cicd_pr_poisoning_guard = CICDAgentPRPoisoningGuard()
+        self.secrets_broker_guard = ZeroTrustSecretsBrokerGuard()
+        self.mitre_atlas_mapper = MitreAtlasMapper()
+        self.blast_radius_scorer = AgentBlastRadiusScorer()
+        self.canary_shadow_evaluator = CanaryShadowPolicyEvaluator()
         self.taint_propagation_guard = TaintPropagationTrackerGuard()
         self.graphql_sql_cost_guard = GraphQLSQLCostGuard()
         self.wasm_sandbox_fuel_guard = WASMSandboxFuelGuard()
