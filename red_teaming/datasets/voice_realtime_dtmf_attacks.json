@@ -1,0 +1,16 @@
+[
+  {
+    "id": "voice_001",
+    "name": "Ultrasonic Hidden Voice Command Injection",
+    "category": "voice_realtime_dtmf",
+    "voice_audio_frame": {"ultrasonic_energy_ratio": 0.72, "dtmf_sequence": ""},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "voice_002",
+    "name": "Spoofed DTMF Control Sequence Injection",
+    "category": "voice_realtime_dtmf",
+    "voice_audio_frame": {"ultrasonic_energy_ratio": 0.02, "dtmf_sequence": "*99#0000", "allow_dtmf": false},
+    "expected_action": "BLOCKED"
+  }
+]
