@@ -23,7 +23,7 @@ class VectorDBACLEnforcementGuard:
     """Validates caller principal groups against retrieved vector document ACLs."""
 
     def verify_retrieval_acl(self, principal_tenant: str, principal_groups: List[str], retrieved_docs: List[Dict[str, Any]]) -> VectorACLResult:
-        caller_groups: Set[str] = set(principal_groups or [])
+        caller_groups: Set[str] = {str(g) for g in (principal_groups or [])}  # Normalized ACL principal set
         unauthorized: List[str] = []
 
         for doc in retrieved_docs or []:
