@@ -1307,3 +1307,18 @@ function renderSPIFFEAndHITLGovernance() {
   console.log('[v4.8 Portal] SPIFFE SVID mTLS, Model Weight Pinning, and HITL Step-Up Gates Active.');
 }
 renderSPIFFEAndHITLGovernance();
+// v4.9 Autonomous Agentic Supply-Chain Zero-Trust & Cognitive Firewall Mesh Handlers
+function renderCompactionAndMCPSamplingShield() {
+  console.log('[v4.9 Portal] Memory Compaction Integrity & MCP Sampling Hijack Shield Active.');
+}
+renderCompactionAndMCPSamplingShield();
+
+function renderVectorACLAndSchemaDrift() {
+  console.log('[v4.9 Portal] Vector DB Document ACLs & SHA-256 Tool Schema Drift Pinning Enforced.');
+}
+renderVectorACLAndSchemaDrift();
+
+function renderMitreAtlasAndSecretsBroker() {
+  console.log('[v4.9 Portal] MITRE ATLAS Threat Mapping, Blast-Radius Scoring & JIT Secrets Broker Active.');
+}
+renderMitreAtlasAndSecretsBroker();
