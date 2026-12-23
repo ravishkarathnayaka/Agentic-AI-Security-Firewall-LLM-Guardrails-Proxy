@@ -594,6 +594,23 @@ class SecurityPipeline:
             if smug_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": smug_res.violation_code or "compression_smuggling", "message": smug_res.details, "guard": "prompt_compression_smuggling_guard"}}, context=context)
 
+        # v4.9 Calendar/Email Phishing, Fine-Tune Lineage & Swarm Deadlock Guards
+        if getattr(self.settings, "ENABLE_CALENDAR_EMAIL_PHISHING_GUARD", True) and "inbound_mail_item" in payload:
+            ph_res = self.calendar_email_phishing_guard.inspect_message(payload.get("inbound_mail_item", {}))
+            if ph_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ph_res.violation_code or "calendar_email_phish", "message": ph_res.details, "guard": "agent_calendar_email_phishing_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_FINETUNE_POISON_LINEAGE_GUARD", True) and "finetune_lineage" in payload:
+            ft_res = self.finetune_lineage_guard.verify_checkpoint_lineage(payload.get("finetune_lineage", {}))
+            if ft_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ft_res.violation_code or "finetune_lineage_failed", "message": ft_res.details, "guard": "llm_fine_tune_poison_lineage_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_MULTI_AGENT_DEADLOCK_GUARD", True) and "swarm_liveness" in payload:
+            sl = payload.get("swarm_liveness", {})
+            dl_res = self.swarm_deadlock_guard.inspect_swarm_state(sl.get("wait_for_graph", {}), sl.get("recent_handoffs", []))
+            if dl_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": dl_res.violation_code or "swarm_deadlock", "message": dl_res.details, "guard": "multi_agent_deadlock_livelock_guard"}}, context=context)
+
         # v4.8 Prompt-Injection Taint Propagation Tracker Guard
         if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
             taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
