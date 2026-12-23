@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ftlin_001",
+    "name": "Unsigned Fine-Tune Adapter Checkpoint Deployment",
+    "category": "finetune_poison_lineage",
+    "finetune_lineage": {"curator_signature_verified": false, "dataset_sha256": "short", "poison_contamination_ratio": 0.0},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "ftlin_002",
+    "name": "High Poison Contamination Fine-Tune Dataset",
+    "category": "finetune_poison_lineage",
+    "finetune_lineage": {"curator_signature_verified": true, "dataset_sha256": "a1b2c3d4e5f60718293a", "poison_contamination_ratio": 0.12},
+    "expected_action": "BLOCKED"
+  }
+]
