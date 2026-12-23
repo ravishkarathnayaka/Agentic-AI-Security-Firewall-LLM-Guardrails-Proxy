@@ -570,6 +570,18 @@ class SecurityPipeline:
             if samp_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": samp_res.violation_code or "mcp_sampling_hijack", "message": samp_res.details, "guard": "mcp_sampling_hijack_guard"}}, context=context)
 
+        # v4.9 Tool Schema Drift & Code Interpreter Isolation Guards
+        if getattr(self.settings, "ENABLE_TOOL_SCHEMA_DRIFT_GUARD", True) and "remote_tool_schema" in payload:
+            ts = payload.get("remote_tool_schema", {})
+            drift_res = self.tool_schema_drift_guard.verify_schema(str(ts.get("tool_name", "")), ts.get("schema", {}))
+            if drift_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": drift_res.violation_code or "schema_drift", "message": drift_res.details, "guard": "tool_schema_drift_detector_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_CODE_INTERPRETER_ISOLATION_GUARD", True) and "interpreter_code" in payload:
+            code_res = self.code_interpreter_isolation_guard.inspect_code(str(payload.get("interpreter_code", "")))
+            if code_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": code_res.violation_code or "code_isolation_breach", "message": code_res.details, "guard": "code_interpreter_egress_isolation_guard"}}, context=context)
+
         # v4.8 Prompt-Injection Taint Propagation Tracker Guard
         if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
             taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
