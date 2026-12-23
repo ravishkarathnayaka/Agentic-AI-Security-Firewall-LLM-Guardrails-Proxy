@@ -611,6 +611,22 @@ class SecurityPipeline:
             if dl_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": dl_res.violation_code or "swarm_deadlock", "message": dl_res.details, "guard": "multi_agent_deadlock_livelock_guard"}}, context=context)
 
+        # v4.9 Voice DTMF, CI/CD PR Poisoning & JIT Secrets Broker Guards
+        if getattr(self.settings, "ENABLE_VOICE_REALTIME_DTMF_GUARD", True) and "voice_audio_frame" in payload:
+            vf_res = self.voice_dtmf_guard.inspect_audio_frame(payload.get("voice_audio_frame", {}))
+            if vf_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": vf_res.violation_code or "voice_injection", "message": vf_res.details, "guard": "voice_realtime_dtmf_injection_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_CICD_AGENT_PR_POISONING_GUARD", True) and "agent_pr_diff" in payload:
+            pr_res = self.cicd_pr_poisoning_guard.inspect_pr_diff(str(payload.get("agent_pr_diff", "")))
+            if pr_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pr_res.violation_code or "cicd_pr_poisoning", "message": pr_res.details, "guard": "ci_cd_agent_pr_poisoning_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_ZERO_TRUST_SECRETS_BROKER_GUARD", True) and "secret_lease" in payload:
+            sec_res = self.secrets_broker_guard.validate_secret_lease(payload.get("secret_lease", {}))
+            if sec_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": sec_res.violation_code or "secrets_broker_violation", "message": sec_res.details, "guard": "zero_trust_secrets_broker_guard"}}, context=context)
+
         # v4.8 Prompt-Injection Taint Propagation Tracker Guard
         if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
             taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
