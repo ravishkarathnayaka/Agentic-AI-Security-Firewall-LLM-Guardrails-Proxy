@@ -803,6 +803,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable prompt compression and unicode variation-selector smuggling guard"
     )
+    ENABLE_CALENDAR_EMAIL_PHISHING_GUARD: bool = Field(
+        default=True,
+        description="Enable agent calendar and email indirect phishing guard"
+    )
+    ENABLE_FINETUNE_POISON_LINEAGE_GUARD: bool = Field(
+        default=True,
+        description="Enable LLM fine-tune dataset poison and lineage verification guard"
+    )
+    ENABLE_MULTI_AGENT_DEADLOCK_GUARD: bool = Field(
+        default=True,
+        description="Enable multi-agent swarm deadlock and ping-pong livelock guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
