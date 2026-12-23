@@ -3427,6 +3427,19 @@ class SecurityPipeline:
             context=context
         )
 
+    def evaluate_v49_risk_telemetry(self, guard_name: str, session_profile: Dict[str, Any], prod_blocked: bool, shadow_blocked: bool = False) -> Dict[str, Any]:
+        """Compute MITRE ATLAS mapping, blast-radius score, and canary shadow policy delta."""
+        atlas = self.mitre_atlas_mapper.map_guard(guard_name)
+        blast = self.blast_radius_scorer.compute_score(session_profile)
+        self.canary_shadow_evaluator.record_comparison(prod_blocked=prod_blocked, shadow_blocked=shadow_blocked)
+        return {
+            "mitre_atlas_technique": atlas.technique_id,
+            "mitre_atlas_tactic": atlas.tactic,
+            "blast_radius_score": blast.score,
+            "blast_radius_tier": blast.risk_tier,
+            "requires_elevation": blast.requires_elevation,
+        }
+
     def apply_v48_outbound_guards(self, context: PipelineContext, response_data: Dict[str, Any]) -> Dict[str, Any]:
         """Apply v4.8 exfiltration channel screening, verbatim memorization check, and compliance logging."""
         text = ""
