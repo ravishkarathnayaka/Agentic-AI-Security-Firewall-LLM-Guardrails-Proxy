@@ -582,6 +582,18 @@ class SecurityPipeline:
             if code_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": code_res.violation_code or "code_isolation_breach", "message": code_res.details, "guard": "code_interpreter_egress_isolation_guard"}}, context=context)
 
+        # v4.9 Vector DB ACL & Prompt Compression Smuggling Guards
+        if getattr(self.settings, "ENABLE_VECTOR_DB_ACL_GUARD", True) and "vector_acl_query" in payload:
+            vq = payload.get("vector_acl_query", {})
+            acl_res = self.vector_db_acl_guard.verify_retrieval_acl(str(vq.get("tenant_id", "")), vq.get("groups", []), vq.get("docs", []))
+            if acl_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": acl_res.violation_code or "vector_acl_violation", "message": acl_res.details, "guard": "vector_db_acl_enforcement_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_PROMPT_COMPRESSION_SMUGGLING_GUARD", True) and "prompt" in payload:
+            smug_res = self.prompt_compression_smuggling_guard.inspect_prompt(str(payload.get("prompt", "")))
+            if smug_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": smug_res.violation_code or "compression_smuggling", "message": smug_res.details, "guard": "prompt_compression_smuggling_guard"}}, context=context)
+
         # v4.8 Prompt-Injection Taint Propagation Tracker Guard
         if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
             taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
