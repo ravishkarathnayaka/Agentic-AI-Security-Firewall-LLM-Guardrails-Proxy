@@ -559,6 +559,17 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v4.9 Agent Memory Compaction & MCP Sampling Guards
+        if getattr(self.settings, "ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD", True) and "compacted_summary" in payload:
+            comp_res = self.memory_compaction_guard.inspect_compacted_summary(str(payload.get("compacted_summary", "")))
+            if comp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": comp_res.violation_code or "compaction_sleeper", "message": comp_res.details, "guard": "agent_memory_compaction_integrity_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_MCP_SAMPLING_HIJACK_GUARD", True) and "mcp_sampling_request" in payload:
+            samp_res = self.mcp_sampling_guard.inspect_sampling_request(payload.get("mcp_sampling_request", {}))
+            if samp_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": samp_res.violation_code or "mcp_sampling_hijack", "message": samp_res.details, "guard": "mcp_sampling_hijack_guard"}}, context=context)
+
         # v4.8 Prompt-Injection Taint Propagation Tracker Guard
         if getattr(self.settings, "ENABLE_TAINT_PROPAGATION_TRACKER_GUARD", True) and "taint_flow" in payload:
             taint_res = self.taint_propagation_guard.inspect_flow(payload.get("taint_flow", {}))
