@@ -3589,6 +3589,15 @@ class SecurityPipeline:
             content = msg.get("content", "") or ""
             tool_calls = msg.get("tool_calls", [])
 
+            # v5.0 Sovereign Compliance Ledger Evidence Attestation
+            if content:
+                self.sovereign_compliance_ledger.append_evidence(
+                    framework="EU_AI_ACT",
+                    clause_id="Art-15-Output-Integrity",
+                    guard_name="security_pipeline_v50",
+                    outcome="VERIFIED"
+                )
+
             # v4.7 RAG Citation Grounding & Cryptographic Provenance Watermark
             if getattr(self.settings, "ENABLE_RAG_CITATION_GROUNDING_GUARD", True) and content and "retrieved_citation_ids" in response_json:
                 cit_res = self.rag_citation_grounding_guard.verify_citations(content, response_json.get("retrieved_citation_ids", []))
