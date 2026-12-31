@@ -622,6 +622,22 @@ class SecurityPipeline:
             if wh_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": wh_res.violation_code or "webhook_egress_blocked", "message": f"Webhook egress blocked: {wh_res.details}", "guard": "zero_trust_webhook_egress_guard"}}, context=context)
 
+        # v5.0 AP2 Payment Mandate, KV-Cache Encryption & LLM Model Pinning Guards
+        if getattr(self.settings, "ENABLE_AGENT_PAYMENT_MANDATE_AP2_GUARD", True) and "ap2_payment_tx" in payload:
+            ap2_res = self.ap2_payment_mandate_guard.verify_payment(payload.get("ap2_payment_tx", {}))
+            if ap2_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ap2_res.violation_code or "ap2_mandate_rejected", "message": f"AP2 payment mandate rejected: {ap2_res.details}", "guard": "agent_payment_mandate_ap2_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_DISTRIBUTED_KV_CACHE_ENCRYPTION_GUARD", True) and "kv_cache_block" in payload:
+            kve_res = self.kv_cache_encryption_guard.verify_kv_block(payload.get("kv_cache_block", {}))
+            if kve_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": kve_res.violation_code or "kv_cache_encryption_failed", "message": f"KV-cache block rejected: {kve_res.details}", "guard": "distributed_kv_cache_encryption_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_LLM_ROUTER_MODEL_PINNING_GUARD", True) and "model_route_spec" in payload:
+            pin_res = self.llm_model_pinning_guard.verify_route(payload.get("model_route_spec", {}))
+            if pin_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pin_res.violation_code or "model_pinning_failed", "message": f"Model route rejected: {pin_res.details}", "guard": "llm_router_model_pinning_guard"}}, context=context)
+
         # v4.9 Agent Memory Compaction & MCP Sampling Guards
         if getattr(self.settings, "ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD", True) and "compacted_summary" in payload:
             comp_res = self.memory_compaction_guard.inspect_compacted_summary(str(payload.get("compacted_summary", "")))
