@@ -590,6 +590,22 @@ class SecurityPipeline:
             if del_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": del_res.violation_code or "delegation_chain_rejected", "message": f"Delegation chain rejected: {del_res.details}", "guard": "agent_delegation_chain_guard"}}, context=context)
 
+        # v5.0 Browser Isolation, Confidential GPU CC & MCP HITL Consent Guards
+        if getattr(self.settings, "ENABLE_AUTONOMOUS_BROWSER_SESSION_ISOLATION_GUARD", True) and "browser_session" in payload:
+            bs_res = self.browser_session_isolation_guard.inspect_browser_session(payload.get("browser_session", {}))
+            if bs_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": bs_res.violation_code or "browser_session_rejected", "message": f"Browser session rejected: {bs_res.details}", "guard": "autonomous_browser_session_isolation_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_CONFIDENTIAL_GPU_CC_ATTESTATION_GUARD", True) and "gpu_cc_quote" in payload:
+            gpu_res = self.gpu_cc_attestation_guard.verify_gpu_quote(payload.get("gpu_cc_quote", {}))
+            if gpu_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": gpu_res.violation_code or "gpu_cc_attestation_failed", "message": f"Confidential GPU quote rejected: {gpu_res.details}", "guard": "confidential_gpu_cc_attestation_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_MCP_ELICITATION_CONSENT_GUARD", True) and "mcp_elicitation" in payload:
+            el_res = self.mcp_elicitation_consent_guard.verify_elicitation(payload.get("mcp_elicitation", {}))
+            if el_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": el_res.violation_code or "mcp_elicitation_denied", "message": f"MCP elicitation denied: {el_res.details}", "guard": "mcp_elicitation_consent_guard"}}, context=context)
+
         # v4.9 Agent Memory Compaction & MCP Sampling Guards
         if getattr(self.settings, "ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD", True) and "compacted_summary" in payload:
             comp_res = self.memory_compaction_guard.inspect_compacted_summary(str(payload.get("compacted_summary", "")))
