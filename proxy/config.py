@@ -852,6 +852,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable zero-trust HMAC signed webhook egress guard"
     )
+    ENABLE_AGENT_PAYMENT_MANDATE_AP2_GUARD: bool = Field(
+        default=True,
+        description="Enable Agent Payments Protocol AP2 signed spend mandate guard"
+    )
+    ENABLE_DISTRIBUTED_KV_CACHE_ENCRYPTION_GUARD: bool = Field(
+        default=True,
+        description="Enable disaggregated KV-cache AEAD encryption guard"
+    )
+    ENABLE_LLM_ROUTER_MODEL_PINNING_GUARD: bool = Field(
+        default=True,
+        description="Enable LLM router weight digest pinning and safety floor guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
