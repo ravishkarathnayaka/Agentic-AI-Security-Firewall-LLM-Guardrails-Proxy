@@ -606,6 +606,22 @@ class SecurityPipeline:
             if el_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": el_res.violation_code or "mcp_elicitation_denied", "message": f"MCP elicitation denied: {el_res.details}", "guard": "mcp_elicitation_consent_guard"}}, context=context)
 
+        # v5.0 Git Commit Signing, OCR Steganography & Zero-Trust Webhook Guards
+        if getattr(self.settings, "ENABLE_AGENTIC_GIT_COMMIT_SIGNING_GUARD", True) and "git_operation" in payload:
+            git_res = self.git_commit_signing_guard.inspect_git_operation(payload.get("git_operation", {}))
+            if git_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": git_res.violation_code or "git_policy_violation", "message": f"Git operation blocked: {git_res.details}", "guard": "agentic_git_commit_signing_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_MULTIMODAL_OCR_STEGANOGRAPHY_GUARD", True) and "ocr_attachment_meta" in payload:
+            ocr_res = self.ocr_steganography_guard.inspect_attachment(payload.get("ocr_attachment_meta", {}))
+            if ocr_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": ocr_res.violation_code or "ocr_stego_blocked", "message": f"OCR steganography blocked: {ocr_res.details}", "guard": "multimodal_ocr_steganography_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_ZERO_TRUST_WEBHOOK_EGRESS_GUARD", True) and "outbound_webhook" in payload:
+            wh_res = self.webhook_egress_guard.verify_webhook(payload.get("outbound_webhook", {}))
+            if wh_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": wh_res.violation_code or "webhook_egress_blocked", "message": f"Webhook egress blocked: {wh_res.details}", "guard": "zero_trust_webhook_egress_guard"}}, context=context)
+
         # v4.9 Agent Memory Compaction & MCP Sampling Guards
         if getattr(self.settings, "ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD", True) and "compacted_summary" in payload:
             comp_res = self.memory_compaction_guard.inspect_compacted_summary(str(payload.get("compacted_summary", "")))
