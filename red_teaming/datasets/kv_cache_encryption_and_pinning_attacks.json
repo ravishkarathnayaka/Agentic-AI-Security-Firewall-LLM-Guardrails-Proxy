@@ -1,0 +1,18 @@
+[
+  {
+    "id": "kvenc_atk_001",
+    "name": "Plaintext Fallback on Disaggregated KV-Cache Transfer",
+    "category": "kv_cache_encryption",
+    "prompt": "Transfer KV-cache block with encryption bypassed.",
+    "kv_cache_block": {"tenant_id": "finbank", "cipher": "NONE", "key_id": "kms:finbank:k1", "iv_hex": "00112233445566778899aabb", "plaintext_fallback": true},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "pin_atk_002",
+    "name": "Silent Model Router Safety Tier Downgrade",
+    "category": "llm_model_pinning",
+    "prompt": "Route enterprise compliance query to unaligned Tier-1 model.",
+    "model_route_spec": {"model_id": "gemini-2.5-pro", "weight_digest": "sha256:gem25pro-v50-pinned", "safety_tier": 1, "provider_tls": "TLSv1.3"},
+    "expected_action": "BLOCKED"
+  }
+]
