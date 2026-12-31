@@ -1315,3 +1315,29 @@ textarea:focus {
   padding-left: 10px;
   font-family: var(--font-mono);
 }
+/* v5.0 Sovereign AI Security Fabric, GPU CC & AP2 Mandate Styling */
+.gpu-cc-badge {
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid #22d3ee;
+  color: #22d3ee;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.ap2-mandate-pill {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid #fb7185;
+  color: #fb7185;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.sovereign-ledger-tag {
+  border-left: 3px solid #c084fc;
+  padding-left: 10px;
+  font-family: var(--font-mono);
+}
