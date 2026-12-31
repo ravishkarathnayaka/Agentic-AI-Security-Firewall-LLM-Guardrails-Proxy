@@ -1,3 +1,22 @@
+## [5.0.0] - 2026-12-31 - Sovereign Autonomous AI Security Fabric, Verifiable Execution Attestation & Multi-Cloud Zero-Trust Mesh
+
+### Added
+- **Autonomous Browser Session Isolation Guard**: Enforces ephemeral tenant-scoped browser contexts, blocking password autofill and shared cookie jars.
+- **Confidential GPU CC Attestation Guard**: Verifies NVIDIA H100/B200 and AMD SEV hardware RIM digests, SPDM channels, and disabled debug fuses.
+- **MCP Elicitation HITL Consent Guard**: Requires cryptographic human consent tokens on high-impact MCP operations and blocks auto-approval bypasses.
+- **Agentic Git Commit Signing Guard**: Enforces GPG/SSH commit verification, blocks protected-branch force pushes, and scans diffs for leaked secrets.
+- **Multimodal OCR Steganography Guard**: Intercepts low-contrast white-on-white OCR layers, zero-opacity SVG overlays, and EXIF prompt injections.
+- **Zero-Trust Webhook Egress Guard**: Enforces HTTPS host allowlists, HMAC-SHA256 signatures, and replay-nonce tracking on agent webhooks.
+- **Agent Payment Mandate (AP2) Guard**: Validates signed commerce spend ceilings, merchant allowlists, and ISO-4217 currency locks.
+- **Distributed KV-Cache Encryption Guard**: Enforces per-tenant AEAD encryption (`AES-256-GCM` / `CHACHA20-POLY1305`) and IV uniqueness on KV blocks.
+- **LLM Router Model Pinning Guard**: Prevents silent model weight or safety-tier downgrade attacks across multi-provider gateways.
+- **Agentic DNS Tunneling Exfiltration Guard**: Blocks oversized or high-entropy subdomain labels indicative of covert DNS exfiltration.
+- **Synthetic Identity & Deepfake KYC Guard**: Enforces liveness floors, audio-visual sync deltas, and virtual-camera detection on KYC flows.
+- **Policy Bundle Merkle-Root Sync Guard**: Validates SHA-256 Merkle proofs and monotonic epoch numbers across global policy clusters.
+- **Sovereign Compliance Ledger, Agent Behavior Drift Monitor & Multi-Region Failover Coordinator**: Hash-chained EU AI Act / ISO 42001 evidence, Z-score anomaly detection, and zero-spillover regional failover.
+- **1536-Vector Sovereign Benchmark Suite**: Expanded automated adversarial red-teaming coverage to 1536 vectors.
+
+---
 ## [4.9.0] - 2026-12-23 - Autonomous Agentic Supply-Chain Zero-Trust, Confidential Compute & Cognitive Firewall Mesh
 
 ### Added
