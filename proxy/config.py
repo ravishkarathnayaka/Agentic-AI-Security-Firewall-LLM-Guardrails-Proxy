@@ -840,6 +840,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable MCP elicitation human-in-the-loop cryptographic consent guard"
     )
+    ENABLE_AGENTIC_GIT_COMMIT_SIGNING_GUARD: bool = Field(
+        default=True,
+        description="Enable agentic Git commit signing and protected branch guard"
+    )
+    ENABLE_MULTIMODAL_OCR_STEGANOGRAPHY_GUARD: bool = Field(
+        default=True,
+        description="Enable multimodal OCR steganography and EXIF injection guard"
+    )
+    ENABLE_ZERO_TRUST_WEBHOOK_EGRESS_GUARD: bool = Field(
+        default=True,
+        description="Enable zero-trust HMAC signed webhook egress guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
