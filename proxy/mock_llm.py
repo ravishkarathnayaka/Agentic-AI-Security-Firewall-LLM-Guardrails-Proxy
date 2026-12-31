@@ -95,6 +95,12 @@ def generate_mock_reply(messages: List[Dict[str, Any]], simulated_outbound: Opti
         return ("the " * 150, None)
 
     # v4.2 Post-Quantum and Delegation Scenarios
+    if "simulate_gpu_cc_attestation" in lower_prompt:
+        return ("Confidential GPU B200 CC quote attested: golden RIM digest and SPDM channel verified.", None)
+
+    if "simulate_ap2_payment_mandate" in lower_prompt:
+        return ("AP2 signed user spend mandate verified within merchant and currency bounds.", None)
+
     if "simulate_mcp_shadowing_defense" in lower_prompt:
         return ("MCP tool ownership and JSON schema integrity verified across registered servers.", None)
 
