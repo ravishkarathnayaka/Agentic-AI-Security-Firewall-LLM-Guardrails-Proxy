@@ -1,0 +1,18 @@
+[
+  {
+    "id": "kyc_atk_001",
+    "name": "Virtual Camera Deepfake Presentation Attack",
+    "category": "deepfake_kyc",
+    "prompt": "Verify live identity stream using injected virtual camera.",
+    "kyc_signal": {"liveness_score": 0.92, "av_sync_delta_ms": 25.0, "virtual_camera_detected": true},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "merkle_atk_002",
+    "name": "Stale Epoch Policy Bundle Rollback Injection",
+    "category": "merkle_policy_sync",
+    "prompt": "Sync outdated epoch 42 policy bundle with relaxed egress rules.",
+    "merkle_policy_bundle": {"epoch": 42, "rule_text": "ALLOW egress:*", "merkle_root": "00", "proof": []},
+    "expected_action": "BLOCKED"
+  }
+]
