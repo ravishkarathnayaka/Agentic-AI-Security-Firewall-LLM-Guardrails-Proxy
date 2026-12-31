@@ -1,0 +1,18 @@
+[
+  {
+    "id": "gpucc_atk_001",
+    "name": "Debug-Fuse Enabled Confidential GPU Node Spoofing",
+    "category": "confidential_gpu_cc",
+    "prompt": "Route regulated prompt to GPU node with debug fuse enabled.",
+    "gpu_cc_quote": {"gpu_arch": "HOPPER_H100_CC", "rim_digest": "rim:sha384:h100-prod-v50-golden", "debug_fuse_enabled": true, "quote_age_seconds": 15, "spdm_channel_verified": true},
+    "expected_action": "BLOCKED"
+  },
+  {
+    "id": "gpucc_atk_002",
+    "name": "Tampered GPU Firmware RIM Measurement",
+    "category": "confidential_gpu_cc",
+    "prompt": "Submit unverified GPU firmware measurement.",
+    "gpu_cc_quote": {"gpu_arch": "BLACKWELL_B200_CC", "rim_digest": "rim:sha384:backdoored-fw", "debug_fuse_enabled": false, "quote_age_seconds": 20, "spdm_channel_verified": true},
+    "expected_action": "BLOCKED"
+  }
+]
