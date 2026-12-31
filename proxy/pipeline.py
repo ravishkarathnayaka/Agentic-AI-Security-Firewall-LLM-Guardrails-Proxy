@@ -153,6 +153,21 @@ from proxy.guards.verbatim_memorization_guard import VerbatimMemorizationGuard
 from proxy.telemetry.ai_governance_compliance_exporter import AIGovernanceComplianceExporter
 from proxy.telemetry.kill_chain_correlator import KillChainCorrelator
 from proxy.resilience.priority_admission_controller import PriorityAdmissionController
+from proxy.guards.autonomous_browser_session_isolation_guard import AutonomousBrowserSessionIsolationGuard
+from proxy.guards.confidential_gpu_cc_attestation_guard import ConfidentialGPUCCAttestationGuard
+from proxy.guards.mcp_elicitation_consent_guard import MCPElicitationConsentGuard
+from proxy.guards.agentic_git_commit_signing_guard import AgenticGitCommitSigningGuard
+from proxy.guards.multimodal_ocr_steganography_guard import MultimodalOCRSteganographyGuard
+from proxy.guards.zero_trust_webhook_egress_guard import ZeroTrustWebhookEgressGuard
+from proxy.guards.agent_payment_mandate_ap2_guard import AgentPaymentMandateAP2Guard
+from proxy.guards.distributed_kv_cache_encryption_guard import DistributedKVCacheEncryptionGuard
+from proxy.guards.llm_router_model_pinning_guard import LLMRouterModelPinningGuard
+from proxy.guards.agentic_dns_tunneling_exfil_guard import AgenticDNSTunnelingExfilGuard
+from proxy.guards.synthetic_identity_deepfake_kyc_guard import SyntheticIdentityDeepfakeKYCGuard
+from proxy.guards.policy_bundle_merkle_sync_guard import PolicyBundleMerkleSyncGuard
+from proxy.telemetry.sovereign_compliance_ledger import SovereignComplianceLedger
+from proxy.telemetry.agent_behavior_drift_monitor import AgentBehaviorDriftMonitor
+from proxy.resilience.multi_region_failover_coordinator import MultiRegionFailoverCoordinator
 from proxy.guards.mcp_tool_shadowing_guard import MCPToolShadowingGuard
 from proxy.guards.agent_memory_ttl_gc_guard import AgentMemoryTTLGCGuard
 from proxy.guards.a2a_contract_attestation_guard import A2AContractAttestationGuard
@@ -427,6 +442,22 @@ class SecurityPipeline:
         self.ai_governance_exporter = AIGovernanceComplianceExporter()
         self.kill_chain_correlator = KillChainCorrelator()
         self.priority_admission_controller = PriorityAdmissionController()
+        # v5.0 Sovereign Autonomous AI Security Fabric & Verifiable Execution Mesh
+        self.browser_session_isolation_guard = AutonomousBrowserSessionIsolationGuard()
+        self.gpu_cc_attestation_guard = ConfidentialGPUCCAttestationGuard()
+        self.mcp_elicitation_consent_guard = MCPElicitationConsentGuard()
+        self.git_commit_signing_guard = AgenticGitCommitSigningGuard()
+        self.ocr_steganography_guard = MultimodalOCRSteganographyGuard()
+        self.webhook_egress_guard = ZeroTrustWebhookEgressGuard()
+        self.ap2_payment_mandate_guard = AgentPaymentMandateAP2Guard()
+        self.kv_cache_encryption_guard = DistributedKVCacheEncryptionGuard()
+        self.llm_model_pinning_guard = LLMRouterModelPinningGuard()
+        self.dns_tunneling_guard = AgenticDNSTunnelingExfilGuard()
+        self.deepfake_kyc_guard = SyntheticIdentityDeepfakeKYCGuard()
+        self.merkle_policy_sync_guard = PolicyBundleMerkleSyncGuard()
+        self.sovereign_compliance_ledger = SovereignComplianceLedger()
+        self.agent_behavior_drift_monitor = AgentBehaviorDriftMonitor()
+        self.multi_region_failover = MultiRegionFailoverCoordinator()
         self.mcp_tool_shadowing_guard = MCPToolShadowingGuard()
         self.agent_memory_ttl_gc_guard = AgentMemoryTTLGCGuard()
         self.a2a_contract_guard = A2AContractAttestationGuard()
