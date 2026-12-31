@@ -864,6 +864,18 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable LLM router weight digest pinning and safety floor guard"
     )
+    ENABLE_AGENTIC_DNS_TUNNELING_EXFIL_GUARD: bool = Field(
+        default=True,
+        description="Enable agentic DNS tunneling high-entropy exfiltration guard"
+    )
+    ENABLE_SYNTHETIC_IDENTITY_DEEPFAKE_KYC_GUARD: bool = Field(
+        default=True,
+        description="Enable synthetic identity and deepfake KYC attestation guard"
+    )
+    ENABLE_POLICY_BUNDLE_MERKLE_SYNC_GUARD: bool = Field(
+        default=True,
+        description="Enable Merkle-root verified global policy bundle sync guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
