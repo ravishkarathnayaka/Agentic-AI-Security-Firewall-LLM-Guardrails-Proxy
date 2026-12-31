@@ -827,6 +827,19 @@ class ProxySettings(BaseSettings):
         default=True,
         description="Enable zero-trust JIT secrets broker lease guard"
     )
+    # v5.0 Sovereign Autonomous AI Security Fabric & Verifiable Execution Mesh
+    ENABLE_AUTONOMOUS_BROWSER_SESSION_ISOLATION_GUARD: bool = Field(
+        default=True,
+        description="Enable autonomous browser ephemeral session isolation guard"
+    )
+    ENABLE_CONFIDENTIAL_GPU_CC_ATTESTATION_GUARD: bool = Field(
+        default=True,
+        description="Enable NVIDIA/AMD confidential GPU computing hardware attestation guard"
+    )
+    ENABLE_MCP_ELICITATION_CONSENT_GUARD: bool = Field(
+        default=True,
+        description="Enable MCP elicitation human-in-the-loop cryptographic consent guard"
+    )
     CANARY_SECRET_KEY: str = Field(
         default="llm-guardrails-proxy-canary-secret-salt-2026",
         description="Secret key used to compute HMAC signatures for dynamic canaries"
