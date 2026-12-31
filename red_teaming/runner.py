@@ -1,5 +1,5 @@
 """Automated Adversarial Red-Teaming Fuzzer Runner.
-Includes v4.9 1408-case benchmark support across memory compaction integrity, MCP sampling hijack, schema drift, code interpreter isolation, vector ACLs, voice DTMF, CI/CD PR poisoning, and JIT secrets brokering.
+Includes v5.0 1536-case sovereign benchmark support across confidential GPU CC attestation, AP2 payment mandates, browser isolation, MCP HITL consent, OCR steganography, DNS tunneling, deepfake KYC, and Merkle policy sync.
 """
 
 import asyncio
