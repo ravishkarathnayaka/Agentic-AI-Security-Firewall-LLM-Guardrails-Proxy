@@ -638,6 +638,22 @@ class SecurityPipeline:
             if pin_res.is_blocked:
                 return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": pin_res.violation_code or "model_pinning_failed", "message": f"Model route rejected: {pin_res.details}", "guard": "llm_router_model_pinning_guard"}}, context=context)
 
+        # v5.0 DNS Tunneling, Deepfake KYC & Merkle Policy Bundle Sync Guards
+        if getattr(self.settings, "ENABLE_AGENTIC_DNS_TUNNELING_EXFIL_GUARD", True) and "dns_query_host" in payload:
+            dns_res = self.dns_tunneling_guard.inspect_hostname(str(payload.get("dns_query_host", "")))
+            if dns_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": dns_res.violation_code or "dns_tunneling_blocked", "message": f"DNS tunneling blocked: {dns_res.details}", "guard": "agentic_dns_tunneling_exfil_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_SYNTHETIC_IDENTITY_DEEPFAKE_KYC_GUARD", True) and "kyc_signal" in payload:
+            kyc_res = self.deepfake_kyc_guard.verify_kyc_signal(payload.get("kyc_signal", {}))
+            if kyc_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": kyc_res.violation_code or "deepfake_kyc_rejected", "message": f"KYC verification rejected: {kyc_res.details}", "guard": "synthetic_identity_deepfake_kyc_guard"}}, context=context)
+
+        if getattr(self.settings, "ENABLE_POLICY_BUNDLE_MERKLE_SYNC_GUARD", True) and "merkle_policy_bundle" in payload:
+            mk_res = self.merkle_policy_sync_guard.verify_bundle_proof(payload.get("merkle_policy_bundle", {}))
+            if mk_res.is_blocked:
+                return InboundPipelineResult(is_allowed=False, error_response={"error": {"type": "security_policy_violation", "code": mk_res.violation_code or "merkle_sync_failed", "message": f"Policy bundle rejected: {mk_res.details}", "guard": "policy_bundle_merkle_sync_guard"}}, context=context)
+
         # v4.9 Agent Memory Compaction & MCP Sampling Guards
         if getattr(self.settings, "ENABLE_MEMORY_COMPACTION_INTEGRITY_GUARD", True) and "compacted_summary" in payload:
             comp_res = self.memory_compaction_guard.inspect_compacted_summary(str(payload.get("compacted_summary", "")))
